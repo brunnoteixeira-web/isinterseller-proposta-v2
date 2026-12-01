@@ -1,0 +1,825 @@
+/* ==========================================================================
+   IS INTERSELLER — VERSÃO 2 (EDITORIAL MINIMALISTA EXECUTIVO)
+   Manual de Identidade Visual: 60% Azul Escuro | 25% Neutros | 15% Vermelho
+   ========================================================================== */
+
+:root {
+  --navy-deep: #0D2240;
+  --navy-corp: #163560;
+  --red-brand: #E30613;
+  --red-hover: #C00510;
+
+  --charcoal: #1D1D1B;
+  --slate: #525E6E;
+  --muted: #7B8797;
+  --ice: #F4F6F9;
+  --white: #FFFFFF;
+  --line: #E4E9F0;
+  --line-dark: rgba(255, 255, 255, 0.14);
+
+  --font-heading: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Nunito Sans', 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --container: 1160px;
+  --radius: 8px;
+  --ease: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--charcoal);
+  background-color: var(--white);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--ease), opacity var(--ease);
+}
+
+button, input, select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--red-brand);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* Tipografia & Assinatura Visual */
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  color: var(--navy-deep);
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--navy-corp);
+  margin-bottom: 18px;
+}
+
+.kicker::before {
+  content: '';
+  width: 24px;
+  height: 2px;
+  background-color: var(--red-brand);
+}
+
+.kicker--light {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.section-head {
+  max-width: 600px;
+  margin-bottom: 56px;
+}
+
+.section-title {
+  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.section-title--light {
+  color: var(--white);
+}
+
+.section-lead {
+  font-size: 1.0625rem;
+  color: var(--slate);
+  line-height: 1.7;
+}
+
+.section-lead--light {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* Botão Único de Assinatura (Vermelho Interseller — 15%) */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: var(--red-brand);
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 15px 28px;
+  border-radius: 6px;
+  transition: background-color var(--ease), transform var(--ease), box-shadow var(--ease);
+  white-space: nowrap;
+}
+
+.btn-primary:hover {
+  background-color: var(--red-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(227, 6, 19, 0.25);
+}
+
+.btn-primary--sm {
+  padding: 11px 20px;
+  font-size: 0.8125rem;
+}
+
+/* ==========================================================================
+   1. HEADER MINIMALISTA (Sem Topbar — Limpeza Total)
+   ========================================================================== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+  gap: 24px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 0;
+  flex-shrink: 0;
+}
+
+.brand svg {
+  height: 24px;
+  width: auto;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.nav__link {
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--navy-deep);
+  position: relative;
+  padding: 4px 0;
+}
+
+.nav__link:hover {
+  color: var(--red-brand);
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.portal-link {
+  font-family: var(--font-heading);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--slate);
+  white-space: nowrap;
+}
+
+.portal-link:hover {
+  color: var(--navy-deep);
+}
+
+.menu-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  color: var(--navy-deep);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+/* ==========================================================================
+   2. BANNER HERO FULL-BLEED CINEMATOGRÁFICO (#0D2240 + Fotografia Editorial)
+   ========================================================================== */
+.hero {
+  position: relative;
+  min-height: 620px;
+  display: flex;
+  align-items: center;
+  background-color: var(--navy-deep);
+  overflow: hidden;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% center;
+}
+
+/* Overlay contínuo em Azul Marinho Profundo (#0D2240) — Diretriz 6.1 do Manual */
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    96deg,
+    rgba(13, 34, 64, 0.96) 0%,
+    rgba(13, 34, 64, 0.90) 38%,
+    rgba(13, 34, 64, 0.52) 64%,
+    rgba(13, 34, 64, 0.18) 100%
+  );
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  max-width: 580px;
+  padding: 96px 0;
+}
+
+.hero__title {
+  font-size: clamp(2.35rem, 4.4vw, 3.5rem);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.12;
+  margin-bottom: 22px;
+}
+
+.hero__subtitle {
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.86);
+  line-height: 1.65;
+  margin-bottom: 38px;
+  max-width: 500px;
+}
+
+.hero__footnote {
+  margin-top: 28px;
+  font-size: 0.84375rem;
+  color: rgba(255, 255, 255, 0.68);
+  letter-spacing: 0.01em;
+}
+
+/* ==========================================================================
+   3. FAIXA LIMPA DE SEGURADORAS PARCEIRAS (#F4F6F9)
+   ========================================================================== */
+.partners {
+  background-color: var(--ice);
+  border-bottom: 1px solid var(--line);
+  padding: 28px 0;
+}
+
+.partners__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.partners__label {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.partners__list {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  gap: 20px 28px;
+  flex-wrap: wrap;
+}
+
+.partners__item {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--navy-deep);
+  opacity: 0.72;
+  transition: opacity var(--ease);
+}
+
+.partners__item:hover {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   4. FOCO PRINCIPAL: SAÚDE, VIDA E ODONTOLÓGICO (#FFFFFF — Respiro Amplo)
+   ========================================================================== */
+.section {
+  padding: 108px 0;
+}
+
+.section--ice {
+  background-color: var(--ice);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.section--navy {
+  background-color: var(--navy-deep);
+  color: var(--white);
+}
+
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+}
+
+.pillar {
+  padding-top: 28px;
+  border-top: 2px solid var(--line);
+  transition: border-color var(--ease);
+}
+
+.pillar--lead {
+  border-top-color: var(--red-brand);
+}
+
+.pillar:hover {
+  border-top-color: var(--navy-deep);
+}
+
+.pillar--lead:hover {
+  border-top-color: var(--red-brand);
+}
+
+.pillar__num {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--red-brand);
+  letter-spacing: 0.1em;
+  margin-bottom: 16px;
+}
+
+.pillar__title {
+  font-size: 1.375rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.pillar__text {
+  font-size: 0.98rem;
+  color: var(--slate);
+  line-height: 1.72;
+}
+
+/* Expansor discreto de demais seguros (Mantém a página limpa) */
+.more-lines {
+  margin-top: 64px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.more-lines__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.more-lines__summary {
+  font-size: 0.96rem;
+  color: var(--slate);
+}
+
+.more-lines__summary strong {
+  color: var(--navy-deep);
+}
+
+.text-action {
+  font-family: var(--font-heading);
+  font-size: 0.84375rem;
+  font-weight: 700;
+  color: var(--navy-deep);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 2px;
+  border-bottom: 1.5px solid var(--red-brand);
+}
+
+.text-action:hover {
+  color: var(--red-brand);
+}
+
+.more-lines__drawer {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  padding: 28px 32px;
+  background-color: var(--ice);
+  border-radius: var(--radius);
+}
+
+.more-lines__drawer[hidden] {
+  display: none;
+}
+
+.more-lines__col h4 {
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--navy-deep);
+  margin-bottom: 10px;
+}
+
+.more-lines__col p {
+  font-size: 0.9rem;
+  color: var(--slate);
+  line-height: 1.75;
+}
+
+/* ==========================================================================
+   5. ATENDIMENTO POR PORTE (Editorial Limpo em 3 Colunas)
+   ========================================================================== */
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.tier {
+  background-color: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 36px 32px;
+  transition: transform var(--ease), box-shadow var(--ease);
+}
+
+.tier:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(13, 34, 64, 0.06);
+}
+
+.tier__range {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--red-brand);
+  margin-bottom: 10px;
+}
+
+.tier__title {
+  font-size: 1.25rem;
+  margin-bottom: 12px;
+}
+
+.tier__text {
+  font-size: 0.95rem;
+  color: var(--slate);
+  line-height: 1.7;
+}
+
+/* ==========================================================================
+   6. METODOLOGIA EM 3 ETAPAS (Azul Marinho Profundo #0D2240 — 60%)
+   ========================================================================== */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 44px;
+  padding-bottom: 64px;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.step__num {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.22);
+  margin-bottom: 14px;
+  line-height: 1;
+}
+
+.step__title {
+  color: var(--white);
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+}
+
+.step__text {
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 0.96rem;
+  line-height: 1.7;
+}
+
+.proof-row {
+  padding-top: 52px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.proof-item__val {
+  font-family: var(--font-heading);
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+
+.proof-item__val span {
+  color: var(--red-brand);
+}
+
+.proof-item__label {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* ==========================================================================
+   7. SOBRE A IS INTERSELLER (Editorial Limpo 2 Colunas)
+   ========================================================================== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.about-photo {
+  border-radius: var(--radius);
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.about-quote {
+  margin-top: 28px;
+  padding-left: 18px;
+  border-left: 3px solid var(--red-brand);
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--navy-deep);
+}
+
+/* ==========================================================================
+   8. CONTATO DIRETO E ENXUTO (4 Campos + Canais)
+   ========================================================================== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.contact-meta {
+  margin-top: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 0.95rem;
+  color: var(--slate);
+}
+
+.contact-meta strong {
+  color: var(--navy-deep);
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.contact-card {
+  background-color: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 40px;
+  box-shadow: 0 16px 40px rgba(13, 34, 64, 0.06);
+}
+
+.form-stack {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field--full {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--navy-deep);
+}
+
+.field input,
+.field select {
+  padding: 13px 14px;
+  border: 1px solid #D4DCE6;
+  border-radius: 6px;
+  background-color: var(--white);
+  color: var(--charcoal);
+  transition: border-color var(--ease);
+}
+
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--navy-deep);
+}
+
+.form-success {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 6px;
+  background-color: #EDF7F0;
+  color: #166534;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   9. RODAPÉ ENXUTO (#08162B)
+   ========================================================================== */
+.footer {
+  background-color: #08162B;
+  color: rgba(255, 255, 255, 0.7);
+  padding: 48px 0 36px;
+  font-size: 0.84375rem;
+}
+
+.footer__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.footer__links {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.footer__links a:hover {
+  color: var(--white);
+}
+
+.footer__bottom {
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE
+   ========================================================================== */
+@media (max-width: 960px) {
+  .nav {
+    display: none;
+  }
+  .nav.is-open {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    position: absolute;
+    top: 80px;
+    left: 0;
+    right: 0;
+    background-color: var(--white);
+    padding: 24px 28px;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 12px 30px rgba(13, 34, 64, 0.08);
+  }
+  .menu-toggle {
+    display: inline-flex;
+  }
+  .pillars,
+  .tiers,
+  .steps,
+  .proof-row,
+  .about-grid,
+  .contact-grid,
+  .more-lines__drawer {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 20px;
+  }
+  .header__inner {
+    height: 68px;
+  }
+  .brand svg {
+    height: 20px;
+  }
+  .portal-link,
+  .header__actions .btn-primary {
+    display: none;
+  }
+  .hero {
+    min-height: 540px;
+  }
+  .hero__overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(13, 34, 64, 0.88) 0%,
+      rgba(13, 34, 64, 0.94) 100%
+    );
+  }
+  .hero__content {
+    padding: 64px 0;
+  }
+  .partners__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .partners__list {
+    justify-content: flex-start;
+    gap: 10px 20px;
+  }
+  .section {
+    padding: 72px 0;
+  }
+  .form-stack {
+    grid-template-columns: 1fr;
+  }
+  .contact-card {
+    padding: 28px 22px;
+  }
+}
