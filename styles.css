@@ -1,5 +1,5 @@
 /* ==========================================================================
-   IS INTERSELLER — VERSÃO 2 (EDITORIAL MINIMALISTA EXECUTIVO)
+   IS INTERSELLER — PROPOSTA EDITORIAL EXECUTIVA (V2.1)
    Manual de Identidade Visual: 60% Azul Escuro | 25% Neutros | 15% Vermelho
    ========================================================================== */
 
@@ -80,7 +80,7 @@ button {
 }
 
 /* Tipografia & Assinatura Visual */
-h1, h2, h3 {
+h1, h2, h3, h4 {
   font-family: var(--font-heading);
   color: var(--navy-deep);
   letter-spacing: -0.025em;
@@ -97,7 +97,7 @@ h1, h2, h3 {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--navy-corp);
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .kicker::before {
@@ -105,19 +105,20 @@ h1, h2, h3 {
   width: 24px;
   height: 2px;
   background-color: var(--red-brand);
+  flex-shrink: 0;
 }
 
 .kicker--light {
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.82);
 }
 
 .section-head {
-  max-width: 600px;
-  margin-bottom: 56px;
+  max-width: 650px;
+  margin-bottom: 52px;
 }
 
 .section-title {
-  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
   font-weight: 700;
   margin-bottom: 14px;
 }
@@ -127,7 +128,7 @@ h1, h2, h3 {
 }
 
 .section-lead {
-  font-size: 1.0625rem;
+  font-size: 1.05rem;
   color: var(--slate);
   line-height: 1.7;
 }
@@ -165,13 +166,13 @@ h1, h2, h3 {
 }
 
 /* ==========================================================================
-   1. HEADER MINIMALISTA (Sem Topbar — Limpeza Total)
+   1. HEADER LIMPO COM DIVISÃO CLARA (EMPRESARIAL / PARA VOCÊ)
    ========================================================================== */
 .header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(255, 255, 255, 0.96);
+  background-color: rgba(255, 255, 255, 0.97);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
 }
@@ -181,7 +182,7 @@ h1, h2, h3 {
   align-items: center;
   justify-content: space-between;
   height: 80px;
-  gap: 24px;
+  gap: 20px;
 }
 
 .brand {
@@ -199,16 +200,16 @@ h1, h2, h3 {
 .nav {
   display: flex;
   align-items: center;
-  gap: 36px;
+  gap: 28px;
 }
 
 .nav__link {
   font-family: var(--font-heading);
-  font-size: 0.875rem;
+  font-size: 0.84375rem;
   font-weight: 600;
   color: var(--navy-deep);
-  position: relative;
   padding: 4px 0;
+  white-space: nowrap;
 }
 
 .nav__link:hover {
@@ -218,7 +219,7 @@ h1, h2, h3 {
 .header__actions {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 20px;
 }
 
 .portal-link {
@@ -245,7 +246,7 @@ h1, h2, h3 {
 }
 
 /* ==========================================================================
-   2. BANNER HERO FULL-BLEED CINEMATOGRÁFICO (#0D2240 + Fotografia Editorial)
+   2. BANNER HERO FULL-BLEED CINEMATOGRÁFICO (#0D2240)
    ========================================================================== */
 .hero {
   position: relative;
@@ -265,15 +266,14 @@ h1, h2, h3 {
   object-position: 68% center;
 }
 
-/* Overlay contínuo em Azul Marinho Profundo (#0D2240) — Diretriz 6.1 do Manual */
 .hero__overlay {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     96deg,
     rgba(13, 34, 64, 0.96) 0%,
-    rgba(13, 34, 64, 0.90) 38%,
-    rgba(13, 34, 64, 0.52) 64%,
+    rgba(13, 34, 64, 0.91) 40%,
+    rgba(13, 34, 64, 0.52) 66%,
     rgba(13, 34, 64, 0.18) 100%
   );
 }
@@ -281,35 +281,34 @@ h1, h2, h3 {
 .hero__content {
   position: relative;
   z-index: 2;
-  max-width: 580px;
-  padding: 96px 0;
+  max-width: 600px;
+  padding: 92px 0;
 }
 
 .hero__title {
-  font-size: clamp(2.35rem, 4.4vw, 3.5rem);
+  font-size: clamp(2.15rem, 4vw, 3.2rem);
   font-weight: 700;
   color: var(--white);
-  line-height: 1.12;
+  line-height: 1.14;
   margin-bottom: 22px;
 }
 
 .hero__subtitle {
-  font-size: 1.15rem;
+  font-size: 1.125rem;
   color: rgba(255, 255, 255, 0.86);
   line-height: 1.65;
-  margin-bottom: 38px;
-  max-width: 500px;
+  margin-bottom: 36px;
+  max-width: 530px;
 }
 
 .hero__footnote {
-  margin-top: 28px;
+  margin-top: 26px;
   font-size: 0.84375rem;
   color: rgba(255, 255, 255, 0.68);
-  letter-spacing: 0.01em;
 }
 
 /* ==========================================================================
-   3. FAIXA LIMPA DE SEGURADORAS PARCEIRAS (#F4F6F9)
+   3. FAIXA DE PARCERIA COM AS PRINCIPAIS SEGURADORAS (#F4F6F9)
    ========================================================================== */
 .partners {
   background-color: var(--ice);
@@ -317,39 +316,30 @@ h1, h2, h3 {
   padding: 28px 0;
 }
 
-.partners__inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 28px;
-  flex-wrap: wrap;
-}
-
-.partners__label {
+.partners__top {
   font-family: var(--font-heading);
   font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--muted);
-  white-space: nowrap;
+  color: var(--navy-corp);
+  margin-bottom: 14px;
 }
 
 .partners__list {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex: 1;
-  gap: 20px 28px;
+  gap: 14px 24px;
   flex-wrap: wrap;
 }
 
 .partners__item {
   font-family: var(--font-heading);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 700;
   color: var(--navy-deep);
-  opacity: 0.72;
+  opacity: 0.75;
   transition: opacity var(--ease);
 }
 
@@ -358,10 +348,10 @@ h1, h2, h3 {
 }
 
 /* ==========================================================================
-   4. FOCO PRINCIPAL: SAÚDE, VIDA E ODONTOLÓGICO (#FFFFFF — Respiro Amplo)
+   SEÇÕES BASE
    ========================================================================== */
 .section {
-  padding: 108px 0;
+  padding: 100px 0;
 }
 
 .section--ice {
@@ -375,14 +365,17 @@ h1, h2, h3 {
   color: var(--white);
 }
 
+/* ==========================================================================
+   4. SEGUROS EMPRESARIAIS (GESTÃO DE BENEFÍCIOS + OUTROS RAMOS EXPOSTOS)
+   ========================================================================== */
 .pillars {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 48px;
+  gap: 44px;
 }
 
 .pillar {
-  padding-top: 28px;
+  padding-top: 26px;
   border-top: 2px solid var(--line);
   transition: border-color var(--ease);
 }
@@ -405,115 +398,101 @@ h1, h2, h3 {
   font-weight: 700;
   color: var(--red-brand);
   letter-spacing: 0.1em;
-  margin-bottom: 16px;
-}
-
-.pillar__title {
-  font-size: 1.375rem;
-  font-weight: 700;
   margin-bottom: 14px;
 }
 
-.pillar__text {
-  font-size: 0.98rem;
-  color: var(--slate);
-  line-height: 1.72;
+.pillar__title {
+  font-size: 1.32rem;
+  font-weight: 700;
+  margin-bottom: 12px;
 }
 
-/* Expansor discreto de demais seguros (Mantém a página limpa) */
-.more-lines {
-  margin-top: 64px;
-  padding-top: 32px;
+.pillar__text {
+  font-size: 0.96rem;
+  color: var(--slate);
+  line-height: 1.7;
+}
+
+/* Bloco Outros Ramos Empresariais (Exposto de forma limpa e escaneável) */
+.other-corporate {
+  margin-top: 68px;
+  padding-top: 48px;
   border-top: 1px solid var(--line);
 }
 
-.more-lines__bar {
+.other-corporate__head {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   gap: 20px;
   flex-wrap: wrap;
+  margin-bottom: 28px;
 }
 
-.more-lines__summary {
-  font-size: 0.96rem;
-  color: var(--slate);
-}
-
-.more-lines__summary strong {
-  color: var(--navy-deep);
-}
-
-.text-action {
-  font-family: var(--font-heading);
-  font-size: 0.84375rem;
+.other-corporate__title {
+  font-size: 1.2rem;
   font-weight: 700;
   color: var(--navy-deep);
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding-bottom: 2px;
-  border-bottom: 1.5px solid var(--red-brand);
 }
 
-.text-action:hover {
-  color: var(--red-brand);
-}
-
-.more-lines__drawer {
-  margin-top: 28px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px;
-  padding: 28px 32px;
-  background-color: var(--ice);
-  border-radius: var(--radius);
-}
-
-.more-lines__drawer[hidden] {
-  display: none;
-}
-
-.more-lines__col h4 {
-  font-family: var(--font-heading);
-  font-size: 0.875rem;
-  font-weight: 700;
-  color: var(--navy-deep);
-  margin-bottom: 10px;
-}
-
-.more-lines__col p {
+.other-corporate__sub {
   font-size: 0.9rem;
   color: var(--slate);
-  line-height: 1.75;
+}
+
+.other-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.other-item {
+  background-color: var(--ice);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  transition: border-color var(--ease), background-color var(--ease);
+}
+
+.other-item:hover {
+  border-color: #C5D2E3;
+  background-color: #EEF2F7;
+}
+
+.other-item__name {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--navy-deep);
+  margin-bottom: 6px;
+}
+
+.other-item__desc {
+  font-size: 0.875rem;
+  color: var(--slate);
+  line-height: 1.55;
 }
 
 /* ==========================================================================
-   5. ATENDIMENTO POR PORTE (Editorial Limpo em 3 Colunas)
+   5. DORES DO RH — O QUE TIRAMOS DAS COSTAS DA SUA EQUIPE (#F4F6F9)
    ========================================================================== */
-.tiers {
+.hr-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
 }
 
-.tier {
+.hr-card {
   background-color: var(--white);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 36px 32px;
-  transition: transform var(--ease), box-shadow var(--ease);
+  padding: 32px;
 }
 
-.tier:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 14px 32px rgba(13, 34, 64, 0.06);
-}
-
-.tier__range {
+.hr-card__tag {
   display: inline-block;
   font-family: var(--font-heading);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -521,47 +500,82 @@ h1, h2, h3 {
   margin-bottom: 10px;
 }
 
-.tier__title {
-  font-size: 1.25rem;
-  margin-bottom: 12px;
+.hr-card__title {
+  font-size: 1.18rem;
+  margin-bottom: 10px;
 }
 
-.tier__text {
-  font-size: 0.95rem;
+.hr-card__text {
+  font-size: 0.94rem;
   color: var(--slate);
-  line-height: 1.7;
+  line-height: 1.68;
 }
 
 /* ==========================================================================
-   6. METODOLOGIA EM 3 ETAPAS (Azul Marinho Profundo #0D2240 — 60%)
+   6. METODOLOGIA EM 3 ETAPAS — LAYOUT EDITORIAL HORIZONTAL (#0D2240)
+   (Trazendo integralmente o conteúdo técnico de cada etapa sem caixas pesadas)
    ========================================================================== */
-.steps {
+.method-rows {
+  border-top: 1px solid var(--line-dark);
+}
+
+.method-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 44px;
-  padding-bottom: 64px;
+  grid-template-columns: 140px 1fr 1fr;
+  gap: 40px;
+  padding: 40px 0;
   border-bottom: 1px solid var(--line-dark);
+  align-items: start;
 }
 
-.step__num {
+.method-row__stage {
   font-family: var(--font-heading);
-  font-size: 2rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.22);
-  margin-bottom: 14px;
-  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #FF8088;
+  padding-top: 6px;
 }
 
-.step__title {
+.method-row__title {
   color: var(--white);
-  font-size: 1.3rem;
-  margin-bottom: 12px;
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin-bottom: 10px;
 }
 
-.step__text {
-  color: rgba(255, 255, 255, 0.76);
+.method-row__desc {
+  color: rgba(255, 255, 255, 0.78);
   font-size: 0.96rem;
-  line-height: 1.7;
+  line-height: 1.68;
+}
+
+.method-row__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.method-row__list li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 0.9375rem;
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.5;
+}
+
+.method-row__list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--red-brand);
 }
 
 .proof-row {
@@ -573,7 +587,7 @@ h1, h2, h3 {
 
 .proof-item__val {
   font-family: var(--font-heading);
-  font-size: 2.1rem;
+  font-size: 2rem;
   font-weight: 700;
   color: var(--white);
   margin-bottom: 6px;
@@ -584,12 +598,52 @@ h1, h2, h3 {
 }
 
 .proof-item__label {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: rgba(255, 255, 255, 0.72);
 }
 
 /* ==========================================================================
-   7. SOBRE A IS INTERSELLER (Editorial Limpo 2 Colunas)
+   7. SEGUROS PARA VOCÊ (PESSOA FÍSICA & FAMÍLIA — #FFFFFF)
+   ========================================================================== */
+.personal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px 36px;
+}
+
+.personal-item {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.personal-item__title {
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.personal-item__text {
+  font-size: 0.92rem;
+  color: var(--slate);
+  line-height: 1.65;
+}
+
+.personal-note {
+  margin-top: 44px;
+  padding: 20px 24px;
+  background-color: var(--ice);
+  border-left: 3px solid var(--navy-deep);
+  border-radius: 4px;
+  font-size: 0.92rem;
+  color: var(--slate);
+}
+
+.personal-note strong {
+  color: var(--navy-deep);
+}
+
+/* ==========================================================================
+   8. SOBRE A IS INTERSELLER (#F4F6F9)
    ========================================================================== */
 .about-grid {
   display: grid;
@@ -606,7 +660,7 @@ h1, h2, h3 {
 }
 
 .about-quote {
-  margin-top: 28px;
+  margin-top: 26px;
   padding-left: 18px;
   border-left: 3px solid var(--red-brand);
   font-family: var(--font-heading);
@@ -616,7 +670,7 @@ h1, h2, h3 {
 }
 
 /* ==========================================================================
-   8. CONTATO DIRETO E ENXUTO (4 Campos + Canais)
+   9. CONTATO DIRETO E ENXUTO (#FFFFFF)
    ========================================================================== */
 .contact-grid {
   display: grid;
@@ -626,7 +680,7 @@ h1, h2, h3 {
 }
 
 .contact-meta {
-  margin-top: 36px;
+  margin-top: 32px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -637,7 +691,7 @@ h1, h2, h3 {
 .contact-meta strong {
   color: var(--navy-deep);
   font-family: var(--font-heading);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   display: block;
@@ -645,11 +699,10 @@ h1, h2, h3 {
 }
 
 .contact-card {
-  background-color: var(--white);
+  background-color: var(--ice);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 40px;
-  box-shadow: 0 16px 40px rgba(13, 34, 64, 0.06);
 }
 
 .form-stack {
@@ -702,11 +755,11 @@ h1, h2, h3 {
 }
 
 /* ==========================================================================
-   9. RODAPÉ ENXUTO (#08162B)
+   10. RODAPÉ ENXUTO (#08162B)
    ========================================================================== */
 .footer {
   background-color: #08162B;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.72);
   padding: 48px 0 36px;
   font-size: 0.84375rem;
 }
@@ -723,7 +776,7 @@ h1, h2, h3 {
 
 .footer__links {
   display: flex;
-  gap: 28px;
+  gap: 26px;
   flex-wrap: wrap;
 }
 
@@ -744,7 +797,7 @@ h1, h2, h3 {
 /* ==========================================================================
    RESPONSIVIDADE
    ========================================================================== */
-@media (max-width: 960px) {
+@media (max-width: 1020px) {
   .nav {
     display: none;
   }
@@ -766,14 +819,18 @@ h1, h2, h3 {
     display: inline-flex;
   }
   .pillars,
-  .tiers,
-  .steps,
+  .other-grid,
+  .hr-grid,
+  .method-row,
   .proof-row,
+  .personal-grid,
   .about-grid,
-  .contact-grid,
-  .more-lines__drawer {
+  .contact-grid {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 24px;
+  }
+  .method-row {
+    padding: 32px 0;
   }
 }
 
@@ -803,11 +860,6 @@ h1, h2, h3 {
   }
   .hero__content {
     padding: 64px 0;
-  }
-  .partners__inner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
   }
   .partners__list {
     justify-content: flex-start;
