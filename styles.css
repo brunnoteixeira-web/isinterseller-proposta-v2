@@ -865,7 +865,9 @@ h1, h2, h3, h4 {
 }
 
 .blog-block {
-  margin-top: 68px;
+  margin-top: 72px;
+  padding-top: 64px;
+  border-top: 1px solid #D8E0EB;
 }
 
 .blog-grid {
