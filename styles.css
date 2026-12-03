@@ -761,39 +761,83 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   8. SOBRE A IS INTERSELLER (#F4F6F9)
+   8. SOBRE A IS INTERSELLER (LAYOUT V1 + INDICADORES + CASES — #F4F6F9)
    ========================================================================== */
-.about-grid {
+.heritage-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 64px;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 56px;
   align-items: center;
 }
 
-.about-photo {
-  border-radius: var(--radius);
+.heritage-photo-wrap {
+  position: relative;
+}
+
+.heritage-photo {
+  border-radius: 12px;
+  box-shadow: 0 14px 36px rgba(13, 34, 64, 0.1);
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
 }
 
-.about-quote {
-  margin-top: 26px;
-  padding-left: 18px;
-  border-left: 3px solid var(--red-brand);
+.heritage-quote-badge {
+  position: absolute;
+  bottom: -22px;
+  left: 24px;
+  right: 24px;
+  background-color: var(--navy-deep);
+  color: var(--white);
+  padding: 18px 24px;
+  border-radius: var(--radius);
+  border-left: 4px solid var(--red-brand);
+  box-shadow: 0 12px 30px rgba(13, 34, 64, 0.18);
+}
+
+.heritage-quote-badge p {
   font-family: var(--font-heading);
-  font-size: 1.05rem;
   font-weight: 600;
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
+.heritage-values {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.heritage-val-box {
+  padding: 16px 18px;
+  background-color: var(--white);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--navy-corp);
+  border-radius: 6px;
+}
+
+.heritage-val-box strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
   color: var(--navy-deep);
+  margin-bottom: 4px;
+}
+
+.heritage-val-box span {
+  font-size: 0.84rem;
+  color: var(--slate);
+  line-height: 1.5;
 }
 
 .about-metrics {
-  margin-top: 56px;
-  padding-top: 44px;
+  margin-top: 68px;
+  padding-top: 48px;
   border-top: 1px solid #D8E0EB;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
+  gap: 22px;
 }
 
 .about-metric {
@@ -822,6 +866,46 @@ h1, h2, h3, h4 {
   font-size: 0.9rem;
   color: var(--slate);
   line-height: 1.45;
+}
+
+.cases-block {
+  margin-top: 64px;
+}
+
+.cases-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.case-card {
+  background-color: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.case-card__sector {
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--red-brand);
+  margin-bottom: 8px;
+}
+
+.case-card__title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy-deep);
+  margin-bottom: 10px;
+}
+
+.case-card__desc {
+  font-size: 0.875rem;
+  color: var(--slate);
+  line-height: 1.55;
 }
 
 /* ==========================================================================
@@ -982,14 +1066,19 @@ h1, h2, h3, h4 {
   .year-strip__grid,
   .methodology-steps,
   .personal-grid,
-  .about-grid,
+  .heritage-grid,
   .contact-grid {
     grid-template-columns: 1fr;
     gap: 24px;
   }
-  .about-metrics {
+  .about-metrics,
+  .cases-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 18px;
+  }
+  .heritage-quote-badge {
+    position: static;
+    margin-top: 14px;
   }
   .year-strip {
     padding: 32px 24px;
