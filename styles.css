@@ -166,8 +166,60 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   1. HEADER LIMPO COM DIVISÃO CLARA (EMPRESARIAL / PARA VOCÊ)
+   1. BARRA SUPERIOR (TOPBAR) & HEADER LIMPO
    ========================================================================== */
+.topbar {
+  background-color: var(--navy-deep);
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.8125rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 0;
+  gap: 16px;
+}
+
+.topbar__info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.topbar__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.topbar__item:hover {
+  color: var(--white);
+}
+
+.topbar__divider {
+  width: 1px;
+  height: 12px;
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+.topbar__portal-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--white);
+  white-space: nowrap;
+}
+
+.topbar__portal-link:hover {
+  color: #FFD6D8;
+}
+
 .header {
   position: sticky;
   top: 0;
@@ -192,6 +244,12 @@ h1, h2, h3, h4 {
   flex-shrink: 0;
 }
 
+.brand__img {
+  height: 30px;
+  width: auto;
+  display: block;
+}
+
 .brand svg {
   height: 24px;
   width: auto;
@@ -200,12 +258,12 @@ h1, h2, h3, h4 {
 .nav {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 30px;
 }
 
 .nav__link {
   font-family: var(--font-heading);
-  font-size: 0.84375rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--navy-deep);
   padding: 4px 0;
@@ -219,19 +277,7 @@ h1, h2, h3, h4 {
 .header__actions {
   display: flex;
   align-items: center;
-  gap: 20px;
-}
-
-.portal-link {
-  font-family: var(--font-heading);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--slate);
-  white-space: nowrap;
-}
-
-.portal-link:hover {
-  color: var(--navy-deep);
+  gap: 16px;
 }
 
 .menu-toggle {
@@ -250,7 +296,7 @@ h1, h2, h3, h4 {
    ========================================================================== */
 .hero {
   position: relative;
-  min-height: 620px;
+  min-height: 580px;
   display: flex;
   align-items: center;
   background-color: var(--navy-deep);
@@ -271,80 +317,33 @@ h1, h2, h3, h4 {
   inset: 0;
   background: linear-gradient(
     96deg,
-    rgba(13, 34, 64, 0.96) 0%,
-    rgba(13, 34, 64, 0.91) 40%,
-    rgba(13, 34, 64, 0.52) 66%,
-    rgba(13, 34, 64, 0.18) 100%
+    rgba(13, 34, 64, 0.95) 0%,
+    rgba(13, 34, 64, 0.88) 40%,
+    rgba(13, 34, 64, 0.48) 66%,
+    rgba(13, 34, 64, 0.16) 100%
   );
 }
 
 .hero__content {
   position: relative;
   z-index: 2;
-  max-width: 600px;
-  padding: 92px 0;
+  max-width: 590px;
+  padding: 104px 0;
 }
 
 .hero__title {
-  font-size: clamp(2.15rem, 4vw, 3.2rem);
+  font-size: clamp(2.25rem, 4.2vw, 3.35rem);
   font-weight: 700;
   color: var(--white);
-  line-height: 1.14;
+  line-height: 1.13;
   margin-bottom: 22px;
 }
 
 .hero__subtitle {
-  font-size: 1.125rem;
-  color: rgba(255, 255, 255, 0.86);
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.88);
   line-height: 1.65;
-  margin-bottom: 36px;
-  max-width: 530px;
-}
-
-.hero__footnote {
-  margin-top: 26px;
-  font-size: 0.84375rem;
-  color: rgba(255, 255, 255, 0.68);
-}
-
-/* ==========================================================================
-   3. FAIXA DE PARCERIA COM AS PRINCIPAIS SEGURADORAS (#F4F6F9)
-   ========================================================================== */
-.partners {
-  background-color: var(--ice);
-  border-bottom: 1px solid var(--line);
-  padding: 28px 0;
-}
-
-.partners__top {
-  font-family: var(--font-heading);
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--navy-corp);
-  margin-bottom: 14px;
-}
-
-.partners__list {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px 24px;
-  flex-wrap: wrap;
-}
-
-.partners__item {
-  font-family: var(--font-heading);
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--navy-deep);
-  opacity: 0.75;
-  transition: opacity var(--ease);
-}
-
-.partners__item:hover {
-  opacity: 1;
+  max-width: 520px;
 }
 
 /* ==========================================================================
@@ -838,18 +837,27 @@ h1, h2, h3, h4 {
   .container {
     padding: 0 20px;
   }
+  .topbar__hide-sm,
+  .topbar__divider {
+    display: none;
+  }
+  .topbar__inner {
+    font-size: 0.75rem;
+  }
   .header__inner {
     height: 68px;
+  }
+  .brand__img {
+    height: 24px;
   }
   .brand svg {
     height: 20px;
   }
-  .portal-link,
   .header__actions .btn-primary {
     display: none;
   }
   .hero {
-    min-height: 540px;
+    min-height: 480px;
   }
   .hero__overlay {
     background: linear-gradient(
@@ -860,10 +868,6 @@ h1, h2, h3, h4 {
   }
   .hero__content {
     padding: 64px 0;
-  }
-  .partners__list {
-    justify-content: flex-start;
-    gap: 10px 20px;
   }
   .section {
     padding: 72px 0;
