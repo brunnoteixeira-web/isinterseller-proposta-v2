@@ -211,6 +211,8 @@ h1, h2, h3, h4 {
 .topbar__portal-link {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  width: 196px;
   gap: 6px;
   font-weight: 600;
   color: var(--white);
@@ -282,6 +284,12 @@ h1, h2, h3, h4 {
   align-items: center;
   justify-self: end;
   gap: 16px;
+}
+
+.header__actions .btn-primary {
+  width: 196px;
+  padding-left: 16px;
+  padding-right: 16px;
 }
 
 .menu-toggle {
@@ -851,6 +859,9 @@ h1, h2, h3, h4 {
   }
   .topbar__inner {
     font-size: 0.75rem;
+  }
+  .topbar__portal-link {
+    width: auto;
   }
   .header__inner {
     height: 68px;
