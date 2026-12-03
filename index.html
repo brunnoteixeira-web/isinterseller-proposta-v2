@@ -545,68 +545,78 @@
       </div>
     </section>
 
-    <!-- 9. CONTATO (LAYOUT V1 SOBRE FUNDO CLARO + 4 CAMPOS DA V2) -->
+    <!-- 9. CONTATO (DISTRIBUIÇÃO EQUILIBRADA E AREJADA) -->
     <section class="section" id="contato" aria-labelledby="contato-title">
-      <div class="container contact-grid">
-        <div>
+      <div class="container">
+        <div class="section-head">
           <span class="kicker">Fale com um Consultor Sênior</span>
           <h2 class="section-title" id="contato-title">
-            Agende um diagnóstico técnico gratuito da carteira de benefícios da sua empresa.
+            Agende um diagnóstico técnico gratuito da sua carteira.
           </h2>
           <p class="section-lead">
-            Avaliamos suas apólices atuais de Saúde, Vida e Odonto — ou estruturamos sua primeira contratação empresarial — com estudo comparativo transparente entre as principais operadoras do mercado.
+            Avaliamos suas apólices atuais ou estruturamos sua contratação com estudo comparativo transparente entre as principais seguradoras.
           </p>
-
-          <div class="contact-channels">
-            <div class="contact-channel-item">
-              <strong>Atendimento Corporativo &amp; WhatsApp</strong>
-              <span><a href="tel:+551132971111">(11) 3297-1111</a> &nbsp;•&nbsp; WhatsApp: <a href="https://wa.me/5511974943297" target="_blank" rel="noopener">(11) 97494-3297</a></span>
-            </div>
-            <div class="contact-channel-item">
-              <strong>E-mail Institucional</strong>
-              <span><a href="mailto:contato@isinterseller.com.br">contato@isinterseller.com.br</a></span>
-            </div>
-            <div class="contact-channel-item">
-              <strong>Sede São Paulo (Atuação Nacional)</strong>
-              <span>Rua Padre Estevão Pernet, 718 – CJ 1204 • Tatuapé, São Paulo/SP • CEP 03315-000</span>
-            </div>
-          </div>
         </div>
 
-        <div class="contact-card">
-          <h3 class="contact-card__title">Solicitar Estudo Consultivo</h3>
-          <p class="contact-card__sub">Preencha os dados abaixo. Retornamos com agilidade e total confidencialidade.</p>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3 class="contact-card__title">Solicitar Estudo Consultivo</h3>
+            <p class="contact-card__sub">Preencha os dados abaixo. Retornamos com agilidade e total confidencialidade.</p>
 
-          <form id="contact-form">
-            <div class="form-stack">
-              <div class="field">
-                <label for="nome">Seu nome</label>
-                <input type="text" id="nome" placeholder="Nome completo" required />
+            <form id="contact-form">
+              <div class="form-stack">
+                <div class="field">
+                  <label for="nome">Seu nome</label>
+                  <input type="text" id="nome" placeholder="Nome completo" required />
+                </div>
+                <div class="field">
+                  <label for="empresa">Empresa (se corporativo)</label>
+                  <input type="text" id="empresa" placeholder="Nome da empresa" />
+                </div>
+                <div class="field">
+                  <label for="contato-info">E-mail ou WhatsApp</label>
+                  <input type="text" id="contato-info" placeholder="voce@empresa.com.br" required />
+                </div>
+                <div class="field">
+                  <label for="assunto">Interesse principal</label>
+                  <select id="assunto">
+                    <option value="beneficios" selected>Gestão de Benefícios Corporativos</option>
+                    <option value="empresariais">Outros Seguros Empresariais (D&amp;O, Patrimonial, Frota)</option>
+                    <option value="pessoal">Seguros para Você (Auto, Vida, Saúde, Residencial)</option>
+                  </select>
+                </div>
+                <div class="field field--full" style="margin-top: 6px;">
+                  <button type="submit" class="btn-primary" id="submit-btn" style="width: 100%;">
+                    Agendar Conversa
+                  </button>
+                </div>
               </div>
-              <div class="field">
-                <label for="empresa">Empresa (se corporativo)</label>
-                <input type="text" id="empresa" placeholder="Nome da empresa" />
-              </div>
-              <div class="field">
-                <label for="contato-info">E-mail ou WhatsApp</label>
-                <input type="text" id="contato-info" placeholder="voce@empresa.com.br" required />
-              </div>
-              <div class="field">
-                <label for="assunto">Interesse principal</label>
-                <select id="assunto">
-                  <option value="beneficios" selected>Gestão de Benefícios Corporativos</option>
-                  <option value="empresariais">Outros Seguros Empresariais (D&amp;O, Patrimonial, Frota)</option>
-                  <option value="pessoal">Seguros para Você (Auto, Vida, Saúde, Residencial)</option>
-                </select>
-              </div>
-              <div class="field field--full" style="margin-top: 6px;">
-                <button type="submit" class="btn-primary" id="submit-btn" style="width: 100%;">
-                  Agendar Conversa
-                </button>
-              </div>
+              <div class="form-success" id="contact-feedback" hidden></div>
+            </form>
+          </div>
+
+          <aside class="contact-channels" aria-label="Canais diretos de atendimento">
+            <div class="contact-channel-row">
+              <span class="contact-channel-row__label">Atendimento Corporativo &amp; WhatsApp</span>
+              <p class="contact-channel-row__val">
+                <a href="tel:+551132971111">(11) 3297-1111</a><br />
+                WhatsApp: <a href="https://wa.me/5511974943297" target="_blank" rel="noopener">(11) 97494-3297</a>
+              </p>
             </div>
-            <div class="form-success" id="contact-feedback" hidden></div>
-          </form>
+            <div class="contact-channel-row">
+              <span class="contact-channel-row__label">E-mail Institucional</span>
+              <p class="contact-channel-row__val">
+                <a href="mailto:contato@isinterseller.com.br">contato@isinterseller.com.br</a>
+              </p>
+            </div>
+            <div class="contact-channel-row">
+              <span class="contact-channel-row__label">Sede São Paulo • Atuação Nacional</span>
+              <p class="contact-channel-row__val">
+                Rua Padre Estevão Pernet, 718 – CJ 1204<br />
+                Tatuapé, São Paulo/SP • CEP 03315-000
+              </p>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
