@@ -733,18 +733,31 @@ h1, h2, h3, h4 {
   line-height: 1.68;
 }
 
-.personal-note {
-  margin-top: 44px;
-  padding: 20px 24px;
-  background-color: var(--ice);
-  border-left: 3px solid var(--navy-deep);
-  border-radius: 4px;
-  font-size: 0.92rem;
-  color: var(--slate);
+.worksite-callout {
+  margin-top: 48px;
+  background-color: var(--navy-deep);
+  color: var(--white);
+  border-radius: 10px;
+  padding: 26px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
 }
 
-.personal-note strong {
-  color: var(--navy-deep);
+.worksite-callout__text strong {
+  font-family: var(--font-heading);
+  display: block;
+  font-size: 1.05rem;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.worksite-callout__text span {
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.55;
 }
 
 /* ==========================================================================
