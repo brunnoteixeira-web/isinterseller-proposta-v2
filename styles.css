@@ -496,7 +496,7 @@ h1, h2, h3, h4 {
 .year-step {
   padding-top: 18px;
   border-top: 2px solid rgba(255, 255, 255, 0.24);
-  cursor: pointer;
+  cursor: default;
   transition: border-top-color var(--ease), opacity var(--ease);
   opacity: 0.78;
 }
