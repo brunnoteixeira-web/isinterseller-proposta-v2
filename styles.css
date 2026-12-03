@@ -377,111 +377,44 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   4. SEGUROS EMPRESARIAIS (GESTÃO DE BENEFÍCIOS + OUTROS RAMOS EXPOSTOS)
+   4. SEGUROS EMPRESARIAIS (GRADE UNIFICADA 3x3)
    ========================================================================== */
-.pillars {
+.corporate-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 44px;
-}
-
-.pillar {
-  padding-top: 26px;
-  border-top: 2px solid var(--line);
-  transition: border-color var(--ease);
-}
-
-.pillar--lead {
-  border-top-color: var(--red-brand);
-}
-
-.pillar:hover {
-  border-top-color: var(--navy-deep);
-}
-
-.pillar--lead:hover {
-  border-top-color: var(--red-brand);
-}
-
-.pillar__num {
-  font-family: var(--font-heading);
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--red-brand);
-  letter-spacing: 0.1em;
-  margin-bottom: 14px;
-}
-
-.pillar__title {
-  font-size: 1.32rem;
-  font-weight: 700;
-  margin-bottom: 12px;
-}
-
-.pillar__text {
-  font-size: 0.96rem;
-  color: var(--slate);
-  line-height: 1.7;
-}
-
-/* Bloco Outros Ramos Empresariais (Exposto de forma limpa e escaneável) */
-.other-corporate {
-  margin-top: 68px;
-  padding-top: 48px;
-  border-top: 1px solid var(--line);
-}
-
-.other-corporate__head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
   gap: 20px;
-  flex-wrap: wrap;
-  margin-bottom: 28px;
 }
 
-.other-corporate__title {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--navy-deep);
-}
-
-.other-corporate__sub {
-  font-size: 0.9rem;
-  color: var(--slate);
-}
-
-.other-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-
-.other-item {
+.corp-card {
   background-color: var(--ice);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 22px 24px;
-  transition: border-color var(--ease), background-color var(--ease);
+  padding: 28px 26px;
+  transition: border-color var(--ease), background-color var(--ease), transform var(--ease);
 }
 
-.other-item:hover {
+.corp-card--core {
+  border-top: 3px solid var(--red-brand);
+}
+
+.corp-card:hover {
   border-color: #C5D2E3;
   background-color: #EEF2F7;
+  transform: translateY(-2px);
 }
 
-.other-item__name {
+.corp-card__title {
   font-family: var(--font-heading);
-  font-size: 0.95rem;
+  font-size: 1.0625rem;
   font-weight: 700;
   color: var(--navy-deep);
-  margin-bottom: 6px;
+  margin-bottom: 10px;
 }
 
-.other-item__desc {
-  font-size: 0.875rem;
+.corp-card__desc {
+  font-size: 0.91rem;
   color: var(--slate);
-  line-height: 1.55;
+  line-height: 1.62;
 }
 
 /* ==========================================================================
@@ -833,8 +766,7 @@ h1, h2, h3, h4 {
   .menu-toggle {
     display: inline-flex;
   }
-  .pillars,
-  .other-grid,
+  .corporate-grid,
   .hr-grid,
   .method-row,
   .proof-row,
