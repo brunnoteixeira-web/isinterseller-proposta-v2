@@ -377,44 +377,44 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   4. SEGUROS EMPRESARIAIS (GRADE UNIFICADA 3x3)
+   4. SEGUROS EMPRESARIAIS (ESTILO EDITORIAL ABERTO — GRADE 3x3)
    ========================================================================== */
 .corporate-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  gap: 44px 40px;
 }
 
 .corp-card {
-  background-color: var(--ice);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 28px 26px;
-  transition: border-color var(--ease), background-color var(--ease), transform var(--ease);
+  padding-top: 24px;
+  border-top: 2px solid var(--line);
+  transition: border-color var(--ease);
 }
 
 .corp-card--core {
-  border-top: 3px solid var(--red-brand);
+  border-top-color: var(--red-brand);
 }
 
 .corp-card:hover {
-  border-color: #C5D2E3;
-  background-color: #EEF2F7;
-  transform: translateY(-2px);
+  border-top-color: var(--navy-deep);
+}
+
+.corp-card--core:hover {
+  border-top-color: var(--red-brand);
 }
 
 .corp-card__title {
   font-family: var(--font-heading);
-  font-size: 1.0625rem;
+  font-size: 1.2rem;
   font-weight: 700;
   color: var(--navy-deep);
   margin-bottom: 10px;
 }
 
 .corp-card__desc {
-  font-size: 0.91rem;
+  font-size: 0.95rem;
   color: var(--slate);
-  line-height: 1.62;
+  line-height: 1.68;
 }
 
 /* ==========================================================================
