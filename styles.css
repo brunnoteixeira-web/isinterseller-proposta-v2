@@ -113,8 +113,8 @@ h1, h2, h3, h4 {
 }
 
 .section-head {
-  max-width: 650px;
-  margin-bottom: 52px;
+  max-width: none;
+  margin-bottom: 48px;
 }
 
 .section-title {
