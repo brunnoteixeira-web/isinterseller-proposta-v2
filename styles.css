@@ -490,6 +490,54 @@ h1, h2, h3, h4 {
   line-height: 1.65;
 }
 
+/* Régua anual: Seu ano com a IS */
+.year-strip {
+  margin-top: 36px;
+  background-color: var(--navy-deep);
+  color: var(--white);
+  border-radius: 14px;
+  padding: 40px 44px;
+}
+
+.year-strip__title {
+  color: var(--white);
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin-bottom: 26px;
+}
+
+.year-strip__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+
+.year-step {
+  padding-top: 18px;
+  border-top: 2px solid rgba(255, 255, 255, 0.28);
+}
+
+.year-step--active {
+  border-top-color: var(--red-brand);
+}
+
+.year-step__label {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 8px;
+}
+
+.year-step__text {
+  font-size: 0.95rem;
+  color: var(--white);
+  line-height: 1.55;
+}
+
 /* ==========================================================================
    6. METODOLOGIA EM 3 ETAPAS — LAYOUT EDITORIAL HORIZONTAL (#0D2240)
    (Trazendo integralmente o conteúdo técnico de cada etapa sem caixas pesadas)
@@ -803,6 +851,7 @@ h1, h2, h3, h4 {
   }
   .corporate-grid,
   .hr-grid,
+  .year-strip__grid,
   .method-row,
   .proof-row,
   .personal-grid,
@@ -810,6 +859,9 @@ h1, h2, h3, h4 {
   .contact-grid {
     grid-template-columns: 1fr;
     gap: 24px;
+  }
+  .year-strip {
+    padding: 32px 24px;
   }
   .method-row {
     padding: 32px 0;
