@@ -746,6 +746,11 @@ h1, h2, h3, h4 {
   flex-wrap: wrap;
 }
 
+.worksite-callout__text {
+  flex: 1;
+  min-width: 260px;
+}
+
 .worksite-callout__text strong {
   font-family: var(--font-heading);
   display: block;
