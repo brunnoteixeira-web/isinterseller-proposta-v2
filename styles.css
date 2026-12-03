@@ -418,41 +418,76 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   5. DORES DO RH — O QUE TIRAMOS DAS COSTAS DA SUA EQUIPE (#F4F6F9)
+   5. PÓS-VENDA QUE VOCÊ ENXERGA — O QUE SAI DAS COSTAS DO RH (#F4F6F9)
    ========================================================================== */
+.section-head--row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.inline-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--red-brand);
+  white-space: nowrap;
+  padding-bottom: 4px;
+  transition: gap var(--ease), color var(--ease);
+}
+
+.inline-cta:hover {
+  color: var(--red-hover);
+  gap: 11px;
+}
+
 .hr-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
 }
 
 .hr-card {
   background-color: var(--white);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 32px;
+  padding: 30px 28px;
+  transition: transform var(--ease), box-shadow var(--ease), border-color var(--ease);
 }
 
-.hr-card__tag {
-  display: inline-block;
-  font-family: var(--font-heading);
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--red-brand);
-  margin-bottom: 10px;
+.hr-card:hover {
+  transform: translateY(-2px);
+  border-color: #CBD6E4;
+  box-shadow: 0 12px 28px rgba(13, 34, 64, 0.06);
+}
+
+.hr-card__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background-color: var(--navy-deep);
+  color: var(--white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
 }
 
 .hr-card__title {
-  font-size: 1.18rem;
+  font-size: 1.125rem;
+  font-weight: 700;
   margin-bottom: 10px;
 }
 
 .hr-card__text {
-  font-size: 0.94rem;
+  font-size: 0.9375rem;
   color: var(--slate);
-  line-height: 1.68;
+  line-height: 1.65;
 }
 
 /* ==========================================================================
