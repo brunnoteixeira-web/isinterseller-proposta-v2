@@ -88,24 +88,14 @@ h1, h2, h3, h4 {
 }
 
 .kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
+  display: inline-block;
   font-family: var(--font-heading);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--navy-corp);
-  margin-bottom: 16px;
-}
-
-.kicker::before {
-  content: '';
-  width: 24px;
-  height: 2px;
-  background-color: var(--red-brand);
-  flex-shrink: 0;
+  margin-bottom: 14px;
 }
 
 .kicker--light {
@@ -248,7 +238,7 @@ h1, h2, h3, h4 {
 }
 
 .brand__img {
-  height: 32px;
+  height: 26px;
   width: auto;
   display: block;
 }
@@ -378,16 +368,23 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   4. SEGUROS EMPRESARIAIS (ESTILO EDITORIAL ABERTO — GRADE 3x3)
+   4. SEGUROS EMPRESARIAIS (ESTILO EDITORIAL ABERTO — 3 + 4 + 4 CARDS)
    ========================================================================== */
-.corporate-grid {
+.corporate-grid--core {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 44px 40px;
+  gap: 40px;
+  margin-bottom: 44px;
+}
+
+.corporate-grid--extended {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px 28px;
 }
 
 .corp-card {
-  padding-top: 24px;
+  padding-top: 22px;
   border-top: 2px solid var(--line);
   transition: border-color var(--ease);
 }
@@ -406,50 +403,33 @@ h1, h2, h3, h4 {
 
 .corp-card__title {
   font-family: var(--font-heading);
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 700;
   color: var(--navy-deep);
   margin-bottom: 10px;
 }
 
+.corporate-grid--extended .corp-card__title {
+  font-size: 1.04rem;
+}
+
 .corp-card__desc {
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
   color: var(--slate);
-  line-height: 1.68;
+  line-height: 1.65;
+}
+
+.corporate-grid--extended .corp-card__desc {
+  font-size: 0.89rem;
+  line-height: 1.6;
 }
 
 /* ==========================================================================
    5. PÓS-VENDA QUE VOCÊ ENXERGA — O QUE SAI DAS COSTAS DO RH (#F4F6F9)
    ========================================================================== */
-.section-head--row {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  flex-wrap: wrap;
-}
-
-.inline-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-heading);
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--red-brand);
-  white-space: nowrap;
-  padding-bottom: 4px;
-  transition: gap var(--ease), color var(--ease);
-}
-
-.inline-cta:hover {
-  color: var(--red-hover);
-  gap: 11px;
-}
-
 .hr-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 22px;
 }
 
@@ -1155,7 +1135,7 @@ h1, h2, h3, h4 {
   .menu-toggle {
     display: inline-flex;
   }
-  .corporate-grid,
+  .corporate-grid--core,
   .hr-grid,
   .year-strip__grid,
   .methodology-steps,
@@ -1165,6 +1145,10 @@ h1, h2, h3, h4 {
   .contact-grid {
     grid-template-columns: 1fr;
     gap: 24px;
+  }
+  .corporate-grid--extended {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 22px;
   }
   .about-metrics {
     grid-template-columns: repeat(2, 1fr);
@@ -1200,7 +1184,10 @@ h1, h2, h3, h4 {
     height: 68px;
   }
   .brand__img {
-    height: 32px;
+    height: 22px;
+  }
+  .corporate-grid--extended {
+    grid-template-columns: 1fr;
   }
   .brand svg {
     height: 20px;

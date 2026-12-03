@@ -48,7 +48,7 @@
   <header class="header">
     <div class="container header__inner">
       <a href="#" class="brand" aria-label="IS Interseller — Início">
-        <img src="assets/logo-is.png" alt="IS Interseller" class="brand__img" width="226" height="32" />
+        <img src="assets/logo-is.png" alt="IS Interseller" class="brand__img" width="183" height="26" />
       </a>
 
       <nav class="nav" id="main-nav" aria-label="Navegação principal">
@@ -95,7 +95,7 @@
       </div>
     </section>
 
-    <!-- 4. SEGUROS EMPRESARIAIS (GRADE UNIFICADA DE 9 CARDS) -->
+    <!-- 4. SEGUROS EMPRESARIAIS (3 + 4 + 4 CARDS) -->
     <section class="section" id="empresariais" aria-labelledby="empresariais-title">
       <div class="container">
         <div class="section-head">
@@ -108,7 +108,8 @@
           </p>
         </div>
 
-        <div class="corporate-grid">
+        <!-- Linha 1: 3 Cards Principais -->
+        <div class="corporate-grid--core">
           <article class="corp-card corp-card--core">
             <h3 class="corp-card__title">Saúde Empresarial</h3>
             <p class="corp-card__desc">
@@ -129,7 +130,10 @@
               Ampla rede nacional preventiva e especializada, alto valor percebido pela equipe e movimentação cadastral integrada ao plano médico.
             </p>
           </article>
+        </div>
 
+        <!-- Linhas 2 e 3: 4 + 4 Cards -->
+        <div class="corporate-grid--extended">
           <article class="corp-card">
             <h3 class="corp-card__title">Previdência Privada Corporativa</h3>
             <p class="corp-card__desc">
@@ -171,11 +175,25 @@
               Assistência médica internacional e proteção completa para executivos e equipes em deslocamentos nacionais e globais a negócios.
             </p>
           </article>
+
+          <article class="corp-card">
+            <h3 class="corp-card__title">Benefícios Flexíveis</h3>
+            <p class="corp-card__desc">
+              Cartão flexível para benefícios não seguráveis, unificando alimentação, refeição, mobilidade e bem-estar em uma única gestão.
+            </p>
+          </article>
+
+          <article class="corp-card">
+            <h3 class="corp-card__title">Gestão Financeira da Folha</h3>
+            <p class="corp-card__desc">
+              Plataforma financeira integrada para organizar e simplificar a gestão de pagamentos de folha da empresa.
+            </p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 5. PÓS-VENDA QUE VOCÊ ENXERGA (O QUE SAI DAS COSTAS DO RH) -->
+    <!-- 5. PÓS-VENDA QUE VOCÊ ENXERGA (6 CARDS EM 2 COLUNAS COMPLETAS) -->
     <section class="section section--ice" id="pos-venda" aria-labelledby="rh-title">
       <div class="container">
         <div class="section-head">
@@ -238,41 +256,11 @@
 
           <article class="hr-card">
             <span class="hr-card__icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </span>
-            <h3 class="hr-card__title">Saúde e prevenção</h3>
-            <p class="hr-card__text">
-              Programa IS in Company e palestras que engajam e reduzem uso desnecessário.
-            </p>
-          </article>
-
-          <article class="hr-card">
-            <span class="hr-card__icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-            </span>
-            <h3 class="hr-card__title">Cartão de benefícios flexíveis</h3>
-            <p class="hr-card__text">
-              Cartão flexível para benefícios não seguráveis, unificando alimentação, refeição, mobilidade e bem-estar.
-            </p>
-          </article>
-
-          <article class="hr-card">
-            <span class="hr-card__icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10h10"/><path d="M7 14h6"/><path d="M16 14h1"/></svg>
-            </span>
-            <h3 class="hr-card__title">Gestão financeira da folha</h3>
-            <p class="hr-card__text">
-              Plataforma financeira para organizar e simplificar a gestão de pagamentos de folha da empresa.
-            </p>
-          </article>
-
-          <article class="hr-card">
-            <span class="hr-card__icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 7v6"/><path d="M9 10h6"/></svg>
             </span>
-            <h3 class="hr-card__title">Acompanhamento médico</h3>
+            <h3 class="hr-card__title">Saúde, prevenção e acompanhamento médico</h3>
             <p class="hr-card__text">
-              Equipe médica que acompanha a saúde dos beneficiários, promovendo cuidado contínuo e preventivo.
+              Equipe médica que acompanha a saúde dos beneficiários, somada ao Programa IS in Company e palestras que engajam e reduzem uso desnecessário.
             </p>
           </article>
         </div>
