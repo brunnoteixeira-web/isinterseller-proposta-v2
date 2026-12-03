@@ -37,6 +37,19 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Régua interativa "Seu ano com a IS"
+  const yearSteps = document.querySelectorAll('.year-step');
+  if (yearSteps.length) {
+    const activateStep = (target) => {
+      yearSteps.forEach((step) => step.classList.remove('year-step--active'));
+      target.classList.add('year-step--active');
+    };
+    yearSteps.forEach((step) => {
+      step.addEventListener('mouseenter', () => activateStep(step));
+      step.addEventListener('click', () => activateStep(step));
+    });
+  }
+
   // Formulário enxuto de contato
   const form = document.getElementById('contact-form');
   const feedback = document.getElementById('contact-feedback');

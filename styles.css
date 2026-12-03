@@ -495,11 +495,16 @@ h1, h2, h3, h4 {
 
 .year-step {
   padding-top: 18px;
-  border-top: 2px solid rgba(255, 255, 255, 0.28);
+  border-top: 2px solid rgba(255, 255, 255, 0.24);
+  cursor: pointer;
+  transition: border-top-color var(--ease), opacity var(--ease);
+  opacity: 0.78;
 }
 
-.year-step--active {
+.year-step--active,
+.year-step:hover {
   border-top-color: var(--red-brand);
+  opacity: 1;
 }
 
 .year-step__label {
@@ -511,6 +516,12 @@ h1, h2, h3, h4 {
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.72);
   margin-bottom: 8px;
+  transition: color var(--ease);
+}
+
+.year-step--active .year-step__label,
+.year-step:hover .year-step__label {
+  color: var(--white);
 }
 
 .year-step__text {
@@ -520,7 +531,7 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   6. METODOLOGIA EM 3 ETAPAS (CARDS V1) + NÚMEROS + TABELA COMPARATIVA (#0D2240)
+   6. METODOLOGIA EM 3 ETAPAS (CARDS V1) + TABELA COMPARATIVA (#0D2240)
    ========================================================================== */
 .methodology-steps {
   display: grid;
@@ -533,7 +544,7 @@ h1, h2, h3, h4 {
   background-color: var(--navy-corp);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 10px;
-  padding: 34px 30px;
+  padding: 32px 30px;
 }
 
 .method-card__num {
@@ -564,10 +575,9 @@ h1, h2, h3, h4 {
 }
 
 .method-card__desc {
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 0.94rem;
-  line-height: 1.65;
-  margin-bottom: 22px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.95rem;
+  line-height: 1.68;
 }
 
 .method-card__bullets {
