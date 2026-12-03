@@ -1011,6 +1011,7 @@ h1, h2, h3, h4 {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-width: 0;
 }
 
 .field--full {
@@ -1026,6 +1027,9 @@ h1, h2, h3, h4 {
 
 .field input,
 .field select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   padding: 13px 14px;
   border: 1px solid #D4DCE6;
   border-radius: 6px;
@@ -1178,22 +1182,65 @@ h1, h2, h3, h4 {
   }
 }
 
+/* ==========================================================================
+   BOTÃO FLUTUANTE DE WHATSAPP
+   ========================================================================== */
+.whatsapp-float {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 999;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: #25D366;
+  color: var(--white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(13, 34, 64, 0.28);
+  transition: transform var(--ease), background-color var(--ease), box-shadow var(--ease);
+}
+
+.whatsapp-float:hover {
+  background-color: #1EBE5D;
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 12px 28px rgba(13, 34, 64, 0.34);
+}
+
 @media (max-width: 640px) {
+  html, body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
   .container {
-    padding: 0 20px;
+    padding: 0 18px;
   }
   .topbar__hide-sm,
   .topbar__divider {
     display: none;
   }
   .topbar__inner {
-    font-size: 0.75rem;
+    font-size: 0.72rem;
+    gap: 10px;
+  }
+  .topbar__info {
+    min-width: 0;
+    flex: 1;
+  }
+  .topbar__item {
+    white-space: normal;
+    line-height: 1.3;
   }
   .topbar__portal-link {
     width: auto;
+    flex-shrink: 0;
   }
   .header__inner {
     height: 68px;
+  }
+  .nav.is-open {
+    top: 68px;
   }
   .brand__img {
     height: 22px;
@@ -1208,7 +1255,7 @@ h1, h2, h3, h4 {
     display: none;
   }
   .hero {
-    min-height: 480px;
+    min-height: 460px;
   }
   .hero__overlay {
     background: linear-gradient(
@@ -1218,15 +1265,86 @@ h1, h2, h3, h4 {
     );
   }
   .hero__content {
-    padding: 64px 0;
+    padding: 56px 0;
   }
   .section {
-    padding: 72px 0;
+    padding: 64px 0;
+  }
+  .heritage-values,
+  .about-metrics {
+    grid-template-columns: 1fr;
+  }
+  .worksite-callout {
+    padding: 24px 20px;
+  }
+  .worksite-callout__text {
+    min-width: 0;
+    width: 100%;
+  }
+  /* Tabela Comparativa transformada em cards empilhados no mobile (zero scroll lateral) */
+  .comparison-box {
+    overflow-x: visible;
+    background-color: transparent;
+    box-shadow: none;
+  }
+  .comparison-table,
+  .comparison-table tbody,
+  .comparison-table tr,
+  .comparison-table td {
+    display: block;
+    width: 100%;
+  }
+  .comparison-table thead {
+    display: none;
+  }
+  .comparison-table tr {
+    background-color: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 14px;
+    border: 1px solid var(--line);
+  }
+  .comparison-table tr:last-child {
+    margin-bottom: 0;
+  }
+  .comparison-table tr:nth-child(even) td {
+    background-color: var(--white);
+  }
+  .comparison-table td {
+    padding: 12px 16px;
+    font-size: 0.875rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .comparison-table td:first-child {
+    background-color: #09182E !important;
+    color: var(--white);
+    font-size: 0.9rem;
+    padding: 13px 16px;
+  }
+  .comparison-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .comparison-table td.is-col-cell[data-label]::before {
+    color: var(--red-brand);
   }
   .form-stack {
     grid-template-columns: 1fr;
   }
   .contact-card {
-    padding: 28px 22px;
+    padding: 24px 18px;
+  }
+  .whatsapp-float {
+    right: 16px;
+    bottom: 16px;
+    width: 52px;
+    height: 52px;
   }
 }

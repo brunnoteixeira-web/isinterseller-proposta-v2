@@ -1,20 +1,35 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // Menu Mobile
+  // Menu Mobile (fecha ao clicar fora, em um link ou pressionar ESC)
   const toggleBtn = document.getElementById('menu-toggle');
   const nav = document.getElementById('main-nav');
 
   if (toggleBtn && nav) {
-    toggleBtn.addEventListener('click', () => {
+    const closeMenu = () => {
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      nav.classList.remove('is-open');
+    };
+
+    toggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
       const open = toggleBtn.getAttribute('aria-expanded') === 'true';
       toggleBtn.setAttribute('aria-expanded', String(!open));
       nav.classList.toggle('is-open', !open);
     });
 
     nav.querySelectorAll('a').forEach((a) => {
-      a.addEventListener('click', () => {
-        toggleBtn.setAttribute('aria-expanded', 'false');
-        nav.classList.remove('is-open');
-      });
+      a.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (nav.classList.contains('is-open') && !nav.contains(e.target) && !toggleBtn.contains(e.target)) {
+        closeMenu();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+        closeMenu();
+      }
     });
   }
 
