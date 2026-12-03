@@ -539,94 +539,166 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   6. METODOLOGIA EM 3 ETAPAS — LAYOUT EDITORIAL HORIZONTAL (#0D2240)
-   (Trazendo integralmente o conteúdo técnico de cada etapa sem caixas pesadas)
+   6. METODOLOGIA EM 3 ETAPAS (CARDS V1) + NÚMEROS + TABELA COMPARATIVA (#0D2240)
    ========================================================================== */
-.method-rows {
-  border-top: 1px solid var(--line-dark);
-}
-
-.method-row {
+.methodology-steps {
   display: grid;
-  grid-template-columns: 140px 1fr 1fr;
-  gap: 40px;
-  padding: 40px 0;
-  border-bottom: 1px solid var(--line-dark);
-  align-items: start;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
 }
 
-.method-row__stage {
+.method-card {
+  background-color: var(--navy-corp);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 34px 30px;
+}
+
+.method-card__num {
   font-family: var(--font-heading);
   font-size: 0.78rem;
   font-weight: 700;
-  text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: #FF8088;
-  padding-top: 6px;
+  text-transform: uppercase;
+  color: #FF858C;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
 }
 
-.method-row__title {
+.method-card__num::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.method-card__title {
   color: var(--white);
-  font-size: 1.45rem;
+  font-size: 1.32rem;
   font-weight: 700;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
-.method-row__desc {
-  color: rgba(255, 255, 255, 0.78);
-  font-size: 0.96rem;
-  line-height: 1.68;
+.method-card__desc {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.94rem;
+  line-height: 1.65;
+  margin-bottom: 22px;
 }
 
-.method-row__list {
+.method-card__bullets {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding-top: 4px;
+  gap: 9px;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.92);
 }
 
-.method-row__list li {
+.method-card__bullets li {
+  padding-left: 15px;
   position: relative;
-  padding-left: 18px;
-  font-size: 0.9375rem;
-  color: rgba(255, 255, 255, 0.92);
   line-height: 1.5;
 }
 
-.method-row__list li::before {
+.method-card__bullets li::before {
   content: '';
   position: absolute;
   left: 0;
-  top: 9px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
+  top: 8px;
+  width: 5px;
+  height: 5px;
   background-color: var(--red-brand);
+  border-radius: 50%;
 }
 
+/* Indicadores Reais da Corretora */
 .proof-row {
-  padding-top: 52px;
+  margin: 52px 0;
+  padding: 40px 0;
+  border-top: 1px solid var(--line-dark);
+  border-bottom: 1px solid var(--line-dark);
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
 }
 
 .proof-item__val {
   font-family: var(--font-heading);
-  font-size: 2rem;
+  font-size: 2.15rem;
   font-weight: 700;
   color: var(--white);
-  margin-bottom: 6px;
+  line-height: 1.1;
+  margin-bottom: 8px;
 }
 
 .proof-item__val span {
   color: var(--red-brand);
+  font-size: 1.45rem;
 }
 
 .proof-item__label {
-  font-size: 0.88rem;
-  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.45;
+}
+
+/* Tabela Comparativa Executiva (Manual 6.1: Cabeçalho #0D2240 & Linhas #F4F6F9) */
+.comparison-box {
+  background-color: var(--white);
+  color: var(--charcoal);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 48px rgba(5, 15, 30, 0.28);
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.comparison-table th {
+  background-color: #09182E;
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 700;
+  padding: 18px 24px;
+}
+
+.comparison-table th.is-col {
+  background-color: var(--red-brand);
+}
+
+.comparison-table td {
+  padding: 17px 24px;
+  font-size: 0.9375rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.comparison-table tr:last-child td {
+  border-bottom: none;
+}
+
+.comparison-table tr:nth-child(even) td {
+  background-color: var(--ice);
+}
+
+.comparison-table td:first-child {
+  font-weight: 700;
+  color: var(--navy-deep);
+}
+
+.comparison-table td.trad-col {
+  color: var(--muted);
+}
+
+.comparison-table td.is-col-cell {
+  color: var(--charcoal);
+  font-weight: 600;
 }
 
 /* ==========================================================================
@@ -852,19 +924,22 @@ h1, h2, h3, h4 {
   .corporate-grid,
   .hr-grid,
   .year-strip__grid,
-  .method-row,
-  .proof-row,
+  .methodology-steps,
   .personal-grid,
   .about-grid,
   .contact-grid {
     grid-template-columns: 1fr;
     gap: 24px;
   }
+  .proof-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
   .year-strip {
     padding: 32px 24px;
   }
-  .method-row {
-    padding: 32px 0;
+  .comparison-box {
+    overflow-x: auto;
   }
 }
 
