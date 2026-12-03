@@ -179,7 +179,8 @@ h1, h2, h3, h4 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 9px 0;
+  padding-top: 9px;
+  padding-bottom: 9px;
   gap: 16px;
 }
 
@@ -230,22 +231,22 @@ h1, h2, h3, h4 {
 }
 
 .header__inner {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
-  height: 86px;
-  gap: 20px;
+  height: 84px;
+  gap: 24px;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  padding: 6px 0;
+  justify-self: start;
   flex-shrink: 0;
 }
 
 .brand__img {
-  height: 44px;
+  height: 32px;
   width: auto;
   display: block;
 }
@@ -258,7 +259,8 @@ h1, h2, h3, h4 {
 .nav {
   display: flex;
   align-items: center;
-  gap: 30px;
+  justify-self: center;
+  gap: 32px;
 }
 
 .nav__link {
@@ -266,7 +268,8 @@ h1, h2, h3, h4 {
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--navy-deep);
-  padding: 4px 0;
+  line-height: 1;
+  padding: 6px 0;
   white-space: nowrap;
 }
 
@@ -277,6 +280,7 @@ h1, h2, h3, h4 {
 .header__actions {
   display: flex;
   align-items: center;
+  justify-self: end;
   gap: 16px;
 }
 
@@ -797,6 +801,10 @@ h1, h2, h3, h4 {
    RESPONSIVIDADE
    ========================================================================== */
 @media (max-width: 1020px) {
+  .header__inner {
+    display: flex;
+    justify-content: space-between;
+  }
   .nav {
     display: none;
   }
