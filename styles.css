@@ -1087,14 +1087,43 @@ h1, h2, h3, h4 {
   color: var(--white);
 }
 
+.brand__img--footer {
+  height: 28px;
+}
+
+.footer__socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.social-link {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.85);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--ease), border-color var(--ease), color var(--ease);
+}
+
+.social-link:hover {
+  background-color: var(--red-brand);
+  border-color: var(--red-brand);
+  color: var(--white);
+}
+
 .footer__bottom {
   padding-top: 24px;
   display: flex;
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.56);
+  font-size: 0.8125rem;
 }
 
 /* ==========================================================================
