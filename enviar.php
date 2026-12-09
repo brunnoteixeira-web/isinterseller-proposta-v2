@@ -8,7 +8,10 @@
 // Configuração
 // ---------------------------------------------------------------------------
 $DESTINO   = 'contato@isinterseller.com.br';   // quem recebe os contatos
-$REMETENTE = 'contato@isinterseller.com.br';   // precisa ser um e-mail do domínio
+// O e-mail da IS fica no Microsoft 365, que só aceita mensagens "de" @isinterseller.com.br
+// enviadas pelos servidores da Microsoft (SPF). Por isso o site envia com o endereço
+// do próprio servidor da HostGator; o "Responder para" aponta para quem preencheu.
+$REMETENTE = 'isinte56@br754.hostgator.com.br';
 $LIMITE_ENVIOS_POR_IP = 5;                     // máximo de envios...
 $JANELA_SEGUNDOS      = 600;                   // ...a cada 10 minutos
 
@@ -113,8 +116,7 @@ $enviado = @mail(
     $DESTINO,
     '=?UTF-8?B?' . base64_encode($titulo) . '?=',
     $corpo,
-    implode("\r\n", $cabecalhos),
-    '-f' . $REMETENTE
+    implode("\r\n", $cabecalhos)
 );
 
 if (!$enviado) {
