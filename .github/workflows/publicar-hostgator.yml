@@ -1,0 +1,64 @@
+# Publica o site na HostGator (novo.isinterseller.com.br) a cada merge na main.
+#
+# Configuração (uma vez), em Settings › Secrets and variables › Actions:
+#   Secrets:   FTP_SERVER   (ex.: 50.116.86.40)
+#              FTP_USERNAME (ex.: deploy@isinterseller.com.br)
+#              FTP_PASSWORD
+#   Variables (opcionais):
+#              FTP_DIR      pasta de destino a partir da raiz do usuário FTP.
+#                           Padrão "./" (conta FTP criada só para public_html/novo).
+#                           Se usar a conta principal do cPanel: "public_html/novo/".
+#              FTP_PROTOCOL "ftps" (padrão) ou "ftp" se o servidor recusar FTPS.
+#
+# Enquanto os secrets não forem cadastrados, a publicação é pulada sem erro.
+
+name: Publicar no novo.isinterseller.com.br
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: publicar-hostgator
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verificar configuração do FTP
+        id: config
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+        run: |
+          if [ -z "$FTP_SERVER" ]; then
+            echo "::notice::Secrets de FTP ainda não cadastrados. Publicação na HostGator pulada."
+            echo "pronto=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "pronto=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Baixar o código
+        if: steps.config.outputs.pronto == 'true'
+        uses: actions/checkout@v4
+
+      - name: Enviar arquivos por FTP
+        if: steps.config.outputs.pronto == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          security: loose
+          local-dir: ./
+          server-dir: ${{ vars.FTP_DIR || './' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            **/*.md

@@ -65,17 +65,47 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Formulário enxuto de contato
+  // Formulário de contato: envia para enviar.php e só confirma se o servidor aceitar
   const form = document.getElementById('contact-form');
   const feedback = document.getElementById('contact-feedback');
+  const submitBtn = document.getElementById('submit-btn');
 
   if (form && feedback) {
-    form.addEventListener('submit', (e) => {
+    const showFeedback = (msg, isError) => {
+      feedback.textContent = msg;
+      feedback.classList.toggle('form-error', Boolean(isError));
+      feedback.removeAttribute('hidden');
+    };
+
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const nome = document.getElementById('nome').value.trim();
-      feedback.textContent = `Obrigado, ${nome || 'gestor(a)'}. Recebemos seu contato e um consultor da IS Interseller retornará em breve.`;
-      feedback.removeAttribute('hidden');
-      form.reset();
+      const originalLabel = submitBtn ? submitBtn.textContent : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Enviando…';
+      }
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' }
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || !data.ok) {
+          throw new Error(data.erro || 'Falha no envio');
+        }
+        showFeedback(`Obrigado, ${nome || 'gestor(a)'}. Recebemos seu contato e um consultor da IS Interseller retornará em breve.`, false);
+        form.reset();
+      } catch (err) {
+        showFeedback('Não foi possível enviar agora. Tente novamente ou fale conosco pelo WhatsApp (11) 97494-3297 ou pelo telefone (11) 3297-1111.', true);
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalLabel;
+        }
+      }
     });
   }
 });
