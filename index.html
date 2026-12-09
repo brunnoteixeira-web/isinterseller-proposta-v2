@@ -75,11 +75,12 @@
     <!-- 3. BANNER EDITORIAL FULL-BLEED -->
     <section class="hero" aria-labelledby="hero-title">
       <img
-        src="assets/hero-banner.jpg"
+        src="assets/hero-banner.webp"
         alt="Consultoria executiva de gestão de benefícios corporativos IS Interseller"
         class="hero__bg"
-        width="1408"
+        width="1376"
         height="768"
+        fetchpriority="high"
       />
       <div class="hero__overlay" aria-hidden="true"></div>
 
@@ -437,16 +438,18 @@
     </section>
 
     <!-- 8. SOBRE A IS INTERSELLER (LAYOUT V1 + INDICADORES REAIS) -->
-    <section class="section section--ice" id="sobre" aria-labelledby="sobre-title">
+    <section class="section section--ice section--flush-bottom" id="sobre" aria-labelledby="sobre-title">
       <div class="container">
         <div class="heritage-grid">
           <div class="heritage-photo-wrap">
             <img
-              src="assets/sobre-equipe.jpg"
+              src="assets/sobre-equipe.webp"
               alt="Colaboradores em ambiente corporativo saudável e acolhedor"
               class="heritage-photo"
-              width="800"
-              height="600"
+              width="1100"
+              height="821"
+              loading="lazy"
+              decoding="async"
             />
             <div class="heritage-quote-badge">
               <p>“Cuidamos do que realmente importa para você.”</p>
@@ -503,39 +506,44 @@
           </div>
         </div>
 
-        <!-- Blog: Conteúdos para o RH -->
-        <div class="blog-block" id="blog">
+      </div>
+    </section>
+
+    <!-- 8B. BLOG: CONTEÚDOS PARA O RH -->
+    <section class="section section--ice section--blog" id="blog" aria-labelledby="blog-title">
+      <div class="container">
+        <div class="blog-block">
           <div class="section-head" style="margin-bottom: 32px;">
             <span class="kicker">Conteúdos para o RH</span>
-            <h3 class="section-title" style="font-size: 1.75rem; margin-bottom: 0;">Benefícios em pauta</h3>
+            <h2 class="section-title" id="blog-title" style="font-size: 1.75rem; margin-bottom: 0;">Benefícios em pauta</h2>
           </div>
 
           <div class="blog-grid">
             <article class="blog-card">
               <div>
                 <div class="blog-card__meta">Saúde Preventiva • Gestão de Pessoas</div>
-                <h4 class="blog-card__title">Além da conscientização: a responsabilidade do RH na saúde preventiva da mulher</h4>
+                <h3 class="blog-card__title"><a href="https://isinterseller.com.br/alem-da-conscientizacao-a-responsabilidade-do-rh-na-saude-preventiva-da-mulher/" target="_blank" rel="noopener">Além da conscientização: a responsabilidade do RH na saúde preventiva da mulher</a></h3>
                 <p class="blog-card__excerpt">Estruturar um ecossistema de proteção que facilite exames de rotina transforma campanhas pontuais em cuidado contínuo e reduz sinistros graves.</p>
               </div>
-              <a href="https://isinterseller.com.br/blog/" target="_blank" rel="noopener" class="blog-card__link">Ler artigo →</a>
+              <a href="https://isinterseller.com.br/alem-da-conscientizacao-a-responsabilidade-do-rh-na-saude-preventiva-da-mulher/" target="_blank" rel="noopener" class="blog-card__link">Ler artigo →</a>
             </article>
 
             <article class="blog-card">
               <div>
                 <div class="blog-card__meta">Atração &amp; Retenção • Competitividade</div>
-                <h4 class="blog-card__title">Benefícios que retêm pessoas: o diferencial das empresas inteligentes</h4>
+                <h3 class="blog-card__title"><a href="https://isinterseller.com.br/beneficios-que-retem-pessoas/" target="_blank" rel="noopener">Benefícios que retêm pessoas: o diferencial das empresas inteligentes</a></h3>
                 <p class="blog-card__excerpt">Como estruturar pacotes de Saúde, Vida e Odonto bem comunicados e assistidos para reduzir o turnover e fortalecer sua marca empregadora.</p>
               </div>
-              <a href="https://isinterseller.com.br/blog/" target="_blank" rel="noopener" class="blog-card__link">Ler artigo →</a>
+              <a href="https://isinterseller.com.br/beneficios-que-retem-pessoas/" target="_blank" rel="noopener" class="blog-card__link">Ler artigo →</a>
             </article>
 
             <article class="blog-card">
               <div>
                 <div class="blog-card__meta">Planejamento • Lideranças</div>
-                <h4 class="blog-card__title">A previdência privada corporativa como ativo de longo prazo</h4>
+                <h3 class="blog-card__title"><a href="https://isinterseller.com.br/a-previdencia-privada-corporativa/" target="_blank" rel="noopener">A previdência privada corporativa como ativo de longo prazo</a></h3>
                 <p class="blog-card__excerpt">Como complementar o plano de saúde com soluções de previdência empresarial que fortalecem o vínculo de lideranças e a política de sucessão.</p>
               </div>
-              <a href="https://isinterseller.com.br/blog/" target="_blank" rel="noopener" class="blog-card__link">Ler artigo →</a>
+              <a href="https://isinterseller.com.br/a-previdencia-privada-corporativa/" target="_blank" rel="noopener" class="blog-card__link">Ler artigo →</a>
             </article>
           </div>
         </div>
@@ -650,7 +658,7 @@
 
       <div class="footer__bottom">
         <span>© 1993–2026 IS Interseller — Consultoria Boutique em Benefícios e Seguros</span>
-        <span>Todos os direitos reservados. Registro SUSEP Ativo.</span>
+        <span>Todos os direitos reservados. SUSEP nº XXXXXXX · CNPJ 71.733.836/0001-43</span>
       </div>
     </div>
   </footer>
