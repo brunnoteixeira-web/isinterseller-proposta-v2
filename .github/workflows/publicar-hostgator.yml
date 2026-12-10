@@ -61,4 +61,5 @@ jobs:
             **/.git*
             **/.git*/**
             .github/**
+            wp-theme/**
             **/*.md
