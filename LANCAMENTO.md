@@ -32,6 +32,7 @@ RewriteRule ^servicos-produtos/?$ /#empresariais [R=301,NE,L]
 RewriteRule ^sobre-nos/?$         /#sobre        [R=301,NE,L]
 RewriteRule ^parceiros/?$         /#sobre        [R=301,NE,L]
 RewriteRule ^contato/?$           /#contato      [R=301,NE,L]
+RewriteRule ^category/blog/?$     /blog/         [R=301,L]
 </IfModule>
 ```
 
