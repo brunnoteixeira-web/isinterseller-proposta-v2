@@ -29,6 +29,7 @@ permissions:
 jobs:
   publicar:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Verificar configuração do FTP
         id: config
@@ -44,7 +45,7 @@ jobs:
 
       - name: Baixar o código
         if: steps.config.outputs.pronto == 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Versionar CSS e JS (evita cache antigo no navegador)
         if: steps.config.outputs.pronto == 'true'
