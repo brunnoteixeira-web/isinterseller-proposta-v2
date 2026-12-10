@@ -240,6 +240,7 @@ h1, h2, h3, h4 {
 .brand__img {
   height: 26px;
   width: auto;
+  max-width: none;
   display: block;
 }
 
@@ -1427,4 +1428,175 @@ h1, h2, h3, h4 {
 
 .blog-card__title a:hover {
   color: var(--red-brand);
+}
+
+/* ==========================================================================
+   8C. ARTIGOS RECENTES CARREGADOS DO WORDPRESS (cards com foto)
+   ========================================================================== */
+.blog-more {
+  margin-top: 28px;
+  text-align: right;
+}
+
+.blog-card--media {
+  padding: 0;
+  overflow: hidden;
+}
+
+.blog-card--media .blog-card__thumb {
+  display: block;
+  aspect-ratio: 16 / 9;
+  background-color: var(--ice);
+  overflow: hidden;
+}
+
+.blog-card--media .blog-card__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.blog-card--media .blog-card__thumb--fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--navy-deep);
+}
+
+.blog-card--media .blog-card__thumb--fallback img {
+  width: 140px;
+  height: auto;
+  object-fit: contain;
+}
+
+.blog-card--media:hover .blog-card__thumb img {
+  transform: scale(1.03);
+}
+
+.blog-card--media .blog-card__body {
+  padding: 24px 26px 0;
+  flex: 1;
+}
+
+.blog-card--media .blog-card__link {
+  display: inline-block;
+  padding: 0 26px 26px;
+}
+
+@media (max-width: 640px) {
+  .blog-more {
+    text-align: left;
+  }
+}
+
+/* Nota de privacidade do formulário */
+.form-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.form-note a {
+  color: var(--navy-corp);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ==========================================================================
+   PÁGINA DE PRIVACIDADE
+   ========================================================================== */
+.legal-content {
+  max-width: 780px;
+}
+
+.legal-content .section-title {
+  margin-bottom: 8px;
+}
+
+.legal-updated {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 32px;
+}
+
+.legal-content h2 {
+  font-size: 1.25rem;
+  margin: 36px 0 12px;
+}
+
+.legal-content p,
+.legal-content li {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #2B3442;
+}
+
+.legal-content p + p {
+  margin-top: 12px;
+}
+
+.legal-content ul {
+  list-style: disc;
+  padding-left: 1.3em;
+  margin: 12px 0;
+}
+
+.legal-content li + li {
+  margin-top: 8px;
+}
+
+.legal-content a {
+  color: var(--red-brand);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Menu com 6 itens: aperta um pouco o espaçamento e, abaixo de 1100 px, vira o menu ☰ */
+@media (max-width: 1180px) and (min-width: 1101px) {
+  .nav {
+    gap: 18px;
+  }
+  .nav__link {
+    font-size: 0.8rem;
+  }
+  .header__actions .btn-primary--sm {
+    padding: 11px 16px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .header__inner {
+    display: flex;
+    justify-content: space-between;
+  }
+  .nav {
+    display: none;
+  }
+  .nav.is-open {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-self: stretch;
+    gap: 16px;
+    position: absolute;
+    top: 84px;
+    left: 0;
+    right: 0;
+    background-color: var(--white);
+    padding: 24px 28px;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 12px 30px rgba(13, 34, 64, 0.08);
+  }
+  .menu-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav.is-open {
+    top: 68px;
+  }
 }

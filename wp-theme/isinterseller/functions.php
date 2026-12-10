@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ISI_VERSION', '1.0.6' );
+define( 'ISI_VERSION', '1.0.7' );
 define( 'ISI_POSTS_PER_PAGE', 12 ); // divisível por 3, 2 e 1: sem lacunas no computador, tablet e celular
 
 /**
