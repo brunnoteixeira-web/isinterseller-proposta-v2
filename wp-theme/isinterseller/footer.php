@@ -15,6 +15,7 @@
           <a href="<?php echo esc_url( isi_site_url( 'sobre' ) ); ?>">Sobre a IS</a>
           <a href="<?php echo esc_url( isi_blog_url() ); ?>">Blog</a>
           <a href="https://areadocliente.isinterseller.com.br/" target="_blank" rel="noopener">Área do Cliente</a>
+          <a href="<?php echo esc_url( home_url( '/privacidade.html' ) ); ?>">Privacidade</a>
         </div>
 
         <div class="footer__socials" aria-label="Redes Sociais">
