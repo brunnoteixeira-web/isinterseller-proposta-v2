@@ -159,6 +159,8 @@ document.addEventListener('DOMContentLoaded', () => {
         img.src = imageUrl;
         img.width = 720;
         img.height = 405;
+        // Garante a proporção mesmo se o navegador estiver com um styles.css antigo em cache
+        img.style.cssText = 'width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;display:block;';
       } else {
         img.src = 'assets/logo-is.png';
         img.width = 140;
