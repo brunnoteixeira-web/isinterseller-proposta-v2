@@ -1,0 +1,66 @@
+# Publica o site no DOMÍNIO PRINCIPAL (isinterseller.com.br), pasta public_html.
+#
+# Só roda quando alguém clica em "Run workflow" (Actions › Publicar no isinterseller.com.br).
+# Nunca apaga arquivos do WordPress: envia apenas os arquivos do site novo.
+# O .htaccess NÃO é enviado (o do WordPress é ajustado à mão, uma vez; ver LANCAMENTO.md).
+#
+# Secrets (Settings › Secrets and variables › Actions):
+#   FTP_SERVER        (o mesmo do ambiente de teste)
+#   FTP_PROD_USERNAME (conta FTP com diretório public_html, ex.: site@isinterseller.com.br)
+#   FTP_PROD_PASSWORD
+# Variable opcional: FTP_PROTOCOL ("ftps" padrão, ou "ftp")
+
+name: Publicar no isinterseller.com.br
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmacao:
+        description: 'Digite PUBLICAR para confirmar a publicação no domínio principal'
+        required: true
+
+concurrency:
+  group: publicar-producao
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    if: ${{ github.event.inputs.confirmacao == 'PUBLICAR' }}
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Preparar arquivos para o domínio principal
+        run: |
+          # Tira o "noindex" do ambiente de teste e aponta a prévia de compartilhamento para o domínio final
+          for f in *.html; do
+            sed -i '/<!-- AMBIENTE DE TESTE/d; /<meta name="robots" content="noindex, nofollow" \/>/d' "$f"
+            sed -i 's#https://novo\.isinterseller\.com\.br/#https://isinterseller.com.br/#g' "$f"
+          done
+          if grep -q 'noindex' *.html; then echo "::error::Ainda há noindex em algum HTML"; exit 1; fi
+          if grep -q 'novo.isinterseller' *.html; then echo "::error::Ainda há links do ambiente de teste"; exit 1; fi
+          echo "Arquivos prontos para o domínio principal."
+
+      - name: Enviar arquivos por FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_PROD_USERNAME }}
+          password: ${{ secrets.FTP_PROD_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          security: loose
+          local-dir: ./
+          server-dir: ./
+          state-name: .ftp-deploy-sync-state-site.json
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            wp-theme/**
+            wp-ferramentas/**
+            **/*.md
+            .htaccess

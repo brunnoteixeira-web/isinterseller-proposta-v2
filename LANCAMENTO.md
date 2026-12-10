@@ -1,31 +1,40 @@
 # Checklist de lançamento: de novo.isinterseller.com.br para isinterseller.com.br
 
-O site está hoje em **ambiente de teste** (`novo.isinterseller.com.br`), fora do Google de propósito.
-Antes de trocar o domínio principal, siga esta lista.
+Como funciona depois do lançamento, na pasta `public_html` da HostGator:
 
-## 1. Tirar o site do modo de teste
+- `isinterseller.com.br/` abre a **home nova** (`index.html`)
+- artigos, `/blog/`, `/wp-admin` e demais endereços continuam com o **WordPress**, agora com o tema **IS Interseller**
+- páginas antigas (`/corporativo/`, `/individual/` etc.) redirecionam (301) para as seções da home nova
+- `novo.isinterseller.com.br` continua como **ambiente de teste**, sempre fora do Google
 
-- [ ] `index.html`: remover a linha `<meta name="robots" content="noindex, nofollow" />`
-- [ ] `index.html`: em `og:url` e `og:image`, trocar `novo.isinterseller.com.br` por `isinterseller.com.br`
-- [ ] `.htaccess`: remover o bloco `Header set X-Robots-Tag "noindex, nofollow"`
+A pasta `public_html` foi conferida: nenhum arquivo do site novo tem o mesmo nome de um arquivo do WordPress (não existem `index.html`, `styles.css`, `app.js`, `enviar.php`, `privacidade.html`, `favicon.ico` nem a pasta `assets/`). O único arquivo em comum é o `.htaccess`, ajustado à mão no passo 3.
 
-## 2. Publicar na pasta principal sem derrubar o blog
+## 1. Preparação (antes do dia)
 
-O WordPress (blog com 118 artigos) está em `public_html`. **Os artigos precisam continuar nos mesmos endereços.**
+- [ ] **cPanel › Contas FTP**: criar a conta `site` (domínio `isinterseller.com.br`), diretório **`public_html`**, senha forte
+- [ ] **GitHub › Settings › Secrets and variables › Actions**: criar `FTP_PROD_USERNAME` (`site@isinterseller.com.br`) e `FTP_PROD_PASSWORD`
+- [ ] Tema **IS Interseller** instalado no WordPress (sem ativar) e conferido pelo "Visualizar"
 
-- [ ] Fazer backup completo de `public_html` (cPanel › Backup)
-- [ ] **Não sobrescrever o `.htaccess` do WordPress.** Copiar para ele apenas os blocos necessários (HTTPS, cache, compressão, redirecionamentos)
-- [ ] Conferir se não há arquivos com o mesmo nome em `public_html` (`index.html`, `styles.css`, `app.js`, `favicon.ico`, pasta `assets/`)
-- [ ] Garantir que a home abra o `index.html` novo e que os artigos continuem abrindo pelo WordPress
-- [ ] Atualizar `FTP_DIR` no GitHub (ou a conta FTP) para a nova pasta de destino
+## 2. Backup (no dia)
 
-## 3. Redirecionamentos 301 das páginas antigas
+- [ ] **Softaculous › WordPress Manager › Backup** (arquivos + banco de dados)
 
-Adicionar ao `.htaccess` do WordPress, **antes** do bloco `# BEGIN WordPress`:
+## 3. Ajustar o `.htaccess` do WordPress (uma vez, à mão)
+
+No **Gerenciador de arquivos**, abra `public_html/.htaccess` com **Editar** e cole o bloco abaixo **na primeira linha, antes de `# BEGIN WordPress`**. Não apague nada do que já existe (o bloco do WordPress e o do PHP do cPanel continuam iguais).
 
 ```apache
+# BEGIN IS Interseller (site novo)
 <IfModule mod_rewrite.c>
 RewriteEngine On
+
+# HTTPS e endereço sem "www" (só no domínio principal)
+RewriteCond %{HTTP_HOST} ^(www\.)?isinterseller\.com\.br$ [NC]
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://isinterseller.com.br%{REQUEST_URI} [L,R=301]
+
+# Páginas antigas -> seções da home nova
 RewriteRule ^corporativo/?$       /#empresariais [R=301,NE,L]
 RewriteRule ^individual/?$        /#para-voce    [R=301,NE,L]
 RewriteRule ^servicos-produtos/?$ /#empresariais [R=301,NE,L]
@@ -33,19 +42,68 @@ RewriteRule ^sobre-nos/?$         /#sobre        [R=301,NE,L]
 RewriteRule ^parceiros/?$         /#sobre        [R=301,NE,L]
 RewriteRule ^contato/?$           /#contato      [R=301,NE,L]
 RewriteRule ^category/blog/?$     /blog/         [R=301,L]
+
+# A raiz do domínio abre a home nova (index.html).
+# Endereços com parâmetros do WordPress (busca, prévia de post etc.) continuam no WordPress.
+RewriteCond %{HTTP_HOST} ^isinterseller\.com\.br$ [NC]
+RewriteCond %{QUERY_STRING} !(^|&)(s|p|page_id|preview|feed|cat|tag|author|attachment_id|m|post_type|rest_route)= [NC]
+RewriteRule ^$ /index.html [L]
 </IfModule>
+
+# Arquivos internos do projeto não podem ser abertos pelo navegador
+<FilesMatch "\.(md|yml|yaml)$">
+  Require all denied
+</FilesMatch>
+
+# Cache do navegador e compressão
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
+# END IS Interseller (site novo)
 ```
 
-## 4. Google
+Até o passo 4, nada muda para o visitante na raiz: ela só abre a home nova depois que o `index.html` for enviado. (Os redirecionamentos das páginas antigas já passam a valer.)
 
-- [ ] `robots.txt` liberando o site e apontando o sitemap
-- [ ] `sitemap.xml` com a home + artigos do blog (o plugin Yoast do WordPress já gera os dos artigos)
-- [ ] Google Search Console: enviar o sitemap e acompanhar erros 404 nas primeiras semanas
-- [ ] Teste de pesquisa avançada (https://search.google.com/test/rich-results) com a home
-- [ ] Google Business Profile: conferir site, endereço e telefone
+## 4. Publicar a home nova
 
-## 5. Depois do lançamento
+- [ ] **GitHub › Actions › "Publicar no isinterseller.com.br" › Run workflow**, digitar `PUBLICAR` e confirmar
+- [ ] A publicação tira o `noindex`, troca `novo.isinterseller.com.br` por `isinterseller.com.br` e envia os arquivos para `public_html`, **sem apagar nada do WordPress** e **sem enviar `.htaccess`**
 
-- [ ] Testar o formulário de contato no domínio principal
-- [ ] Compartilhar o link no WhatsApp e conferir a prévia
-- [ ] Desativar ou manter `novo.isinterseller.com.br` apenas como ambiente de teste (sempre com `noindex`)
+## 5. WordPress
+
+- [ ] **Aparência › Temas**: ativar **IS Interseller**
+- [ ] **Configurações › Leitura**: "Sua página inicial exibe" = **Uma página estática**; Página inicial = a página atual da home; **Página de posts = Blog**
+- [ ] **Configurações › Links permanentes**: clicar em **Salvar alterações** (só para atualizar as regras, sem mudar nada)
+- [ ] **Páginas antigas** (Corporativo, Individual, Serviços e Produtos, Sobre Nós, Parceiros, Contato): no Yoast, marcar **não indexar**, para saírem do sitemap (os redirecionamentos continuam funcionando)
+
+## 6. Testes
+
+- [ ] `https://isinterseller.com.br/` abre a home nova; `http://` e `www.` redirecionam para `https://isinterseller.com.br/`
+- [ ] "Benefícios em pauta" mostra os 3 artigos mais recentes, com foto
+- [ ] Formulário de contato: enviar um teste e conferir o e-mail
+- [ ] `/blog/`, um artigo, uma categoria, a busca do blog, `/privacidade.html` e `/wp-admin` funcionando
+- [ ] `/corporativo/`, `/contato/` e `/category/blog/` redirecionam
+- [ ] Colar o link no WhatsApp e conferir a prévia
+
+**Se algo der errado:** apagar `index.html` de `public_html` faz o WordPress voltar a responder pela raiz na hora; reativar o tema Bridge desfaz a troca do blog. Em último caso, restaurar o backup do Softaculous.
+
+## 7. Google
+
+- [ ] **Google Search Console**: enviar `https://isinterseller.com.br/sitemap_index.xml` e pedir a indexação da home
+- [ ] **Google Analytics**: código GA4 na home nova (assim que o ID estiver disponível)
+- [ ] **Google Business Profile**: conferir site, endereço e telefone
+- [ ] Acompanhar erros 404 no Search Console nas primeiras semanas
+
+## 8. Depois do lançamento
+
+- [ ] Atualizar o PHP no cPanel (hoje 7.4) após testar o WordPress
+- [ ] Remover plugins que só serviam ao tema Bridge (Slider Revolution, LayerSlider, Carousel Slider, Qode Slider etc.)
+- [ ] Apagar a pasta vazia `public_html/novo` (criada na tentativa de mudar a pasta do subdomínio)
