@@ -47,10 +47,13 @@ jobs:
         if: steps.config.outputs.pronto == 'true'
         uses: actions/checkout@v5
 
-      - name: Versionar CSS e JS (evita cache antigo no navegador)
+      - name: Preparar HTML e versionar CSS e JS (sem Google Analytics no teste)
         if: steps.config.outputs.pronto == 'true'
         run: |
           V="${GITHUB_SHA::7}"
+          # O ambiente de teste não envia visitas para o Google Analytics
+          sed -i '/google-tag:inicio/,/google-tag:fim/d' *.html
+          if grep -q 'GTM-WTSV2ZZ9' *.html; then echo "::error::A tag do Google ficou no ambiente de teste"; exit 1; fi
           sed -i "s#href=\"styles.css\"#href=\"styles.css?v=$V\"#; s#src=\"app.js\"#src=\"app.js?v=$V\"#" *.html
           grep -o 'styles.css?v=[a-z0-9]*' index.html
 

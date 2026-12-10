@@ -5,6 +5,14 @@
 ?><!doctype html>
 <html <?php language_attributes(); ?>>
 <head>
+  <!-- google-tag:inicio | Google Analytics 4 (G-HPP25SLRCY). Removida automaticamente no ambiente de teste -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WTSV2ZZ9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- google-tag:fim -->
   <meta charset="<?php bloginfo( 'charset' ); ?>" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#0D2240" />
