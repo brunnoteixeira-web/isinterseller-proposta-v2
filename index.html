@@ -626,7 +626,8 @@
             <h2 class="section-title" id="blog-title" style="font-size: 1.75rem; margin-bottom: 0;">Benefícios em pauta</h2>
           </div>
 
-          <div class="blog-grid">
+          <!-- Os 3 artigos abaixo são a reserva: o app.js troca pelos 3 mais recentes do WordPress -->
+          <div class="blog-grid" id="blog-grid" data-api="https://isinterseller.com.br/wp-json/wp/v2/posts">
             <article class="blog-card">
               <div>
                 <div class="blog-card__meta">Saúde Preventiva • Gestão de Pessoas</div>
@@ -653,6 +654,9 @@
               </div>
               <a href="https://isinterseller.com.br/a-previdencia-privada-corporativa/" target="_blank" rel="noopener" class="blog-card__link">Ler artigo →</a>
             </article>
+          </div>
+          <div class="blog-more">
+            <a href="https://isinterseller.com.br/blog/" class="blog-card__link">Ver todos os artigos →</a>
           </div>
         </div>
       </div>

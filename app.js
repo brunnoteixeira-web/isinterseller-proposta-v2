@@ -108,4 +108,114 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+  // Artigos recentes do blog: busca os 3 mais recentes no WordPress.
+  // Se a busca falhar, os 3 artigos escritos no HTML continuam na página.
+  const blogGrid = document.getElementById('blog-grid');
+
+  if (blogGrid && blogGrid.dataset.api && 'fetch' in window) {
+    const GENERIC = ['blog', 'uncategorized', 'sem-categoria'];
+    const MONTHS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+
+    const toText = (html) => new DOMParser().parseFromString(html || '', 'text/html').body.textContent.trim();
+    const isSafeUrl = (url) => typeof url === 'string' && /^https:\/\//.test(url);
+    const el = (tag, className, text) => {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text) node.textContent = text;
+      return node;
+    };
+
+    const buildCard = (post) => {
+      const title = toText(post.title && post.title.rendered);
+      const link = post.link;
+      if (!title || !isSafeUrl(link)) return null;
+
+      let excerpt = toText(post.excerpt && post.excerpt.rendered).replace(/\s*\[(…|&hellip;|\.\.\.)\]\s*$/, '…');
+      if (excerpt.length > 150) excerpt = excerpt.slice(0, 147).replace(/\s+\S*$/, '') + '…';
+
+      const embedded = post._embedded || {};
+      const terms = (embedded['wp:term'] && embedded['wp:term'][0]) || [];
+      const category = terms.find((t) => t && !GENERIC.includes(t.slug) && t.name && t.name.toLowerCase() !== 'blog');
+      const media = embedded['wp:featuredmedia'] && embedded['wp:featuredmedia'][0];
+      const sizes = (media && media.media_details && media.media_details.sizes) || {};
+      const imageUrl = (sizes.medium_large || sizes.large || sizes.full || {}).source_url || (media && media.source_url);
+
+      const date = new Date(post.date);
+      const dateText = isNaN(date) ? '' : `${String(date.getDate()).padStart(2, '0')} ${MONTHS[date.getMonth()]} ${date.getFullYear()}`;
+
+      const card = el('article', 'blog-card blog-card--media');
+      const hasImage = isSafeUrl(imageUrl);
+      const thumb = el('a', 'blog-card__thumb' + (hasImage ? '' : ' blog-card__thumb--fallback'));
+      thumb.href = link;
+      thumb.target = '_blank';
+      thumb.rel = 'noopener';
+      thumb.tabIndex = -1;
+      thumb.setAttribute('aria-hidden', 'true');
+      const img = el('img');
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      if (hasImage) {
+        img.src = imageUrl;
+        img.width = 720;
+        img.height = 405;
+      } else {
+        img.src = 'assets/logo-is.png';
+        img.width = 140;
+        img.height = 20;
+      }
+      thumb.appendChild(img);
+      card.appendChild(thumb);
+
+      const body = el('div', 'blog-card__body');
+      const meta = [category && toText(category.name), dateText].filter(Boolean).join(' • ');
+      if (meta) body.appendChild(el('div', 'blog-card__meta', meta));
+      const h3 = el('h3', 'blog-card__title');
+      const titleLink = el('a', '', title);
+      titleLink.href = link;
+      titleLink.target = '_blank';
+      titleLink.rel = 'noopener';
+      h3.appendChild(titleLink);
+      body.appendChild(h3);
+      if (excerpt) body.appendChild(el('p', 'blog-card__excerpt', excerpt));
+      card.appendChild(body);
+
+      const more = el('a', 'blog-card__link', 'Ler artigo →');
+      more.href = link;
+      more.target = '_blank';
+      more.rel = 'noopener';
+      card.appendChild(more);
+      return card;
+    };
+
+    const loadPosts = async () => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
+      try {
+        const url = `${blogGrid.dataset.api}?per_page=3&_embed=wp:featuredmedia,wp:term&_fields=link,title,excerpt,date,_links,_embedded`;
+        const response = await fetch(url, { signal: controller.signal, headers: { Accept: 'application/json' } });
+        if (!response.ok) return;
+        const posts = await response.json();
+        if (!Array.isArray(posts) || !posts.length) return;
+        const cards = posts.map(buildCard).filter(Boolean);
+        if (cards.length) blogGrid.replaceChildren(...cards);
+      } catch (err) {
+        // Mantém os artigos de reserva.
+      } finally {
+        clearTimeout(timer);
+      }
+    };
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          observer.disconnect();
+          loadPosts();
+        }
+      }, { rootMargin: '800px 0px' });
+      observer.observe(blogGrid);
+    } else {
+      loadPosts();
+    }
+  }
 });
