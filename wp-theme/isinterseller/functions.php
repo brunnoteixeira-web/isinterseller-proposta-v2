@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ISI_VERSION', '1.0.1' );
+define( 'ISI_VERSION', '1.0.2' );
 
 /**
  * Recursos do tema.

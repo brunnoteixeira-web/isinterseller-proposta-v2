@@ -62,4 +62,5 @@ jobs:
             **/.git*/**
             .github/**
             wp-theme/**
+            wp-ferramentas/**
             **/*.md

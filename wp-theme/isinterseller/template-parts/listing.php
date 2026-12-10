@@ -3,12 +3,15 @@
  * Lista de artigos: blog, categorias, tags e busca.
  */
 
+// A categoria genérica "Blog" funciona como a lista principal do blog.
+$isi_generic_archive = is_category() && isi_is_generic_category( get_queried_object() );
+
 if ( is_search() ) {
 	$isi_kicker = 'Busca no blog';
 	/* translators: termo pesquisado */
 	$isi_title = sprintf( 'Resultados para “%s”', get_search_query() );
 	$isi_lead  = '';
-} elseif ( is_archive() ) {
+} elseif ( is_archive() && ! $isi_generic_archive ) {
 	$isi_kicker = 'Conteúdos para o RH';
 	$isi_title  = wp_strip_all_tags( get_the_archive_title() );
 	$isi_lead   = wp_strip_all_tags( get_the_archive_description() );
@@ -18,7 +21,7 @@ if ( is_search() ) {
 	$isi_lead   = 'Artigos sobre plano de saúde empresarial, gestão de benefícios, seguros e saúde corporativa para apoiar as decisões do RH.';
 }
 
-$isi_current_cat = is_category() ? get_queried_object_id() : 0;
+$isi_current_cat = ( is_category() && ! $isi_generic_archive ) ? get_queried_object_id() : 0;
 $isi_categories  = get_categories(
 	array(
 		'orderby'    => 'count',
