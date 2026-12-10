@@ -8,7 +8,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ISI_VERSION', '1.0.2' );
+define( 'ISI_VERSION', '1.0.3' );
+define( 'ISI_POSTS_PER_PAGE', 12 ); // divisível por 3, 2 e 1: sem lacunas no computador, tablet e celular
 
 /**
  * Recursos do tema.
@@ -177,3 +178,16 @@ function isi_archive_title( $title ) {
 	return $title;
 }
 add_filter( 'get_the_archive_title', 'isi_archive_title' );
+
+/**
+ * 12 artigos por página na lista do blog, categorias e busca.
+ */
+function isi_posts_per_page( $query ) {
+	if ( is_admin() || ! $query->is_main_query() ) {
+		return;
+	}
+	if ( $query->is_home() || $query->is_archive() || $query->is_search() ) {
+		$query->set( 'posts_per_page', ISI_POSTS_PER_PAGE );
+	}
+}
+add_action( 'pre_get_posts', 'isi_posts_per_page' );

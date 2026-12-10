@@ -14,7 +14,8 @@ $wp_query = new WP_Query(
 	array(
 		'post_type'   => 'post',
 		'post_status' => 'publish',
-		'paged'       => $isi_paged,
+		'paged'          => $isi_paged,
+		'posts_per_page' => ISI_POSTS_PER_PAGE,
 	)
 );
 
