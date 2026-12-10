@@ -25,7 +25,7 @@ $isi_categories  = get_categories(
 		'order'      => 'DESC',
 		'number'     => 8,
 		'hide_empty' => true,
-		'exclude'    => array( (int) get_option( 'default_category' ) ),
+		'exclude'    => isi_generic_category_ids(),
 	)
 );
 ?>

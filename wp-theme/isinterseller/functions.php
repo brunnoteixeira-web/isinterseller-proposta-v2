@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ISI_VERSION', '1.0.0' );
+define( 'ISI_VERSION', '1.0.1' );
 
 /**
  * Recursos do tema.
@@ -115,11 +115,32 @@ function isi_primary_category( $post_id = null ) {
 		return null;
 	}
 	foreach ( $cats as $cat ) {
-		if ( 'sem-categoria' !== $cat->slug && 'uncategorized' !== $cat->slug ) {
+		if ( ! isi_is_generic_category( $cat ) ) {
 			return $cat;
 		}
 	}
 	return null;
+}
+
+/**
+ * Categorias genéricas que não acrescentam informação ("Sem categoria", "Blog").
+ */
+function isi_is_generic_category( $cat ) {
+	$generic = array( 'sem-categoria', 'uncategorized', 'blog' );
+	return in_array( $cat->slug, $generic, true ) || 'blog' === strtolower( trim( $cat->name ) );
+}
+
+/**
+ * IDs das categorias genéricas, para não aparecerem nos filtros da lista.
+ */
+function isi_generic_category_ids() {
+	$ids = array( (int) get_option( 'default_category' ) );
+	foreach ( get_categories( array( 'hide_empty' => false ) ) as $cat ) {
+		if ( isi_is_generic_category( $cat ) ) {
+			$ids[] = (int) $cat->term_id;
+		}
+	}
+	return array_values( array_unique( $ids ) );
 }
 
 /**
