@@ -1,8 +1,12 @@
-# Publica o site no DOMÍNIO PRINCIPAL (isinterseller.com.br), pasta public_html.
+# Publica no DOMÍNIO PRINCIPAL (isinterseller.com.br) a cada merge na main.
 #
-# Só roda quando alguém clica em "Run workflow" (Actions › Publicar no isinterseller.com.br).
-# Nunca apaga arquivos do WordPress: envia apenas os arquivos do site novo.
-# O .htaccess NÃO é enviado (o do WordPress é ajustado à mão, uma vez; ver LANCAMENTO.md).
+# Envia duas coisas, pela conta FTP com diretório public_html:
+#   1. o site (home, privacidade, estilos, scripts, imagens, formulário) para public_html
+#   2. o tema do blog para public_html/wp-content/themes/isinterseller
+#
+# Nunca apaga arquivos do WordPress e NÃO envia o .htaccess (ajustado à mão; ver LANCAMENTO.md).
+# Se algum arquivo PHP do tema tiver erro, NADA é enviado.
+# Também pode ser rodado à mão: Actions › Publicar no isinterseller.com.br › Run workflow.
 #
 # Secrets (Settings › Secrets and variables › Actions):
 #   FTP_SERVER        (o mesmo do ambiente de teste)
@@ -13,11 +17,9 @@
 name: Publicar no isinterseller.com.br
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
-    inputs:
-      confirmacao:
-        description: 'Digite PUBLICAR para confirmar a publicação no domínio principal'
-        required: true
 
 concurrency:
   group: publicar-producao
@@ -29,10 +31,10 @@ permissions:
 jobs:
   publicar:
     runs-on: ubuntu-latest
-    if: ${{ github.event.inputs.confirmacao == 'PUBLICAR' }}
+    timeout-minutes: 10
     steps:
       - name: Baixar o código
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Preparar arquivos para o domínio principal
         run: |
@@ -51,7 +53,28 @@ jobs:
           sed -i "s#href=\"styles.css\"#href=\"styles.css?v=$V\"#; s#src=\"app.js\"#src=\"app.js?v=$V\"#" *.html
           grep -o 'styles.css?v=[a-z0-9]*' index.html
 
-      - name: Enviar arquivos por FTP
+      - name: Preparar o tema do blog
+        run: |
+          V="${GITHUB_SHA::7}"
+          TEMA=wp-theme/isinterseller
+          # O blog usa sempre os mesmos estilos do site
+          cp styles.css "$TEMA/assets/css/site.css"
+          # Versão nova a cada publicação, para o navegador baixar os estilos atualizados
+          sed -i "s/define( 'ISI_VERSION', '\([0-9.]*\)' );/define( 'ISI_VERSION', '\1-$V' );/" "$TEMA/functions.php"
+          grep -q "ISI_VERSION', '[0-9.]*-$V'" "$TEMA/functions.php" || { echo "::error::Não foi possível versionar o tema"; exit 1; }
+          grep -n "ISI_VERSION'" "$TEMA/functions.php"
+
+      - name: Conferir o PHP do tema (se houver erro, nada é publicado)
+        run: |
+          php -v | head -1
+          erro=0
+          while IFS= read -r -d '' f; do
+            php -l "$f" > /dev/null || { echo "::error file=$f::Erro de PHP"; erro=1; }
+          done < <(find wp-theme/isinterseller -name '*.php' -print0)
+          if [ "$erro" -ne 0 ]; then exit 1; fi
+          echo "Todos os arquivos PHP do tema estão sem erros."
+
+      - name: Enviar o site
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -70,3 +93,18 @@ jobs:
             wp-ferramentas/**
             **/*.md
             .htaccess
+
+      - name: Enviar o tema do blog
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_PROD_USERNAME }}
+          password: ${{ secrets.FTP_PROD_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          security: loose
+          local-dir: ./wp-theme/isinterseller/
+          server-dir: ./wp-content/themes/isinterseller/
+          state-name: .ftp-deploy-sync-state-tema.json
+          exclude: |
+            **/.git*
+            **/*.md

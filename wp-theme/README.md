@@ -3,7 +3,7 @@
 Tema do blog com o mesmo cabeçalho, rodapé, cores e fontes do site institucional.
 
 - `isinterseller/`: código do tema
-- `isinterseller/assets/css/site.css`: **cópia** do `styles.css` do site. Se o visual do site mudar, copie o `styles.css` de novo para cá.
+- `isinterseller/assets/css/site.css`: cópia do `styles.css` do site. **A publicação automática sincroniza sozinha**, então não precisa copiar à mão.
 - `isinterseller/assets/css/blog.css`: estilos próprios do blog (lista, artigo, busca, paginação, chamada para o diagnóstico)
 
 ## O que o tema mostra
@@ -17,6 +17,15 @@ Tema do blog com o mesmo cabeçalho, rodapé, cores e fontes do site institucion
 | Endereço inexistente | Página 404 com busca |
 
 Comentários não são exibidos.
+
+## Atualizações (automáticas)
+
+Desde 10/12/2026, cada merge na `main` envia o tema direto para `public_html/wp-content/themes/isinterseller` (workflow "Publicar no isinterseller.com.br"):
+- o `site.css` é sincronizado com o `styles.css` do site;
+- a versão do tema ganha o código do commit (ex.: `1.0.7-abc1234`), para os navegadores baixarem os estilos novos;
+- se algum arquivo PHP do tema tiver erro, nada é publicado.
+
+**Não é mais preciso enviar o .zip pelo WordPress.** As instruções abaixo ficam como referência para uma instalação do zero.
 
 ## Instalação (sem afetar o site)
 
