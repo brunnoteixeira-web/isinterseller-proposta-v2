@@ -45,6 +45,12 @@ jobs:
           if grep -q 'novo.isinterseller' *.html; then echo "::error::Ainda há links do ambiente de teste"; exit 1; fi
           echo "Arquivos prontos para o domínio principal."
 
+      - name: Versionar CSS e JS (evita cache antigo no navegador)
+        run: |
+          V="${GITHUB_SHA::7}"
+          sed -i "s#href=\"styles.css\"#href=\"styles.css?v=$V\"#; s#src=\"app.js\"#src=\"app.js?v=$V\"#" *.html
+          grep -o 'styles.css?v=[a-z0-9]*' index.html
+
       - name: Enviar arquivos por FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:

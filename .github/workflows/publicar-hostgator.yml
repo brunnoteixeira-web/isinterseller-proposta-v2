@@ -46,6 +46,13 @@ jobs:
         if: steps.config.outputs.pronto == 'true'
         uses: actions/checkout@v4
 
+      - name: Versionar CSS e JS (evita cache antigo no navegador)
+        if: steps.config.outputs.pronto == 'true'
+        run: |
+          V="${GITHUB_SHA::7}"
+          sed -i "s#href=\"styles.css\"#href=\"styles.css?v=$V\"#; s#src=\"app.js\"#src=\"app.js?v=$V\"#" *.html
+          grep -o 'styles.css?v=[a-z0-9]*' index.html
+
       - name: Enviar arquivos por FTP
         if: steps.config.outputs.pronto == 'true'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
