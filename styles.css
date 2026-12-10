@@ -240,6 +240,7 @@ h1, h2, h3, h4 {
 .brand__img {
   height: 26px;
   width: auto;
+  max-width: none;
   display: block;
 }
 
@@ -1551,4 +1552,51 @@ h1, h2, h3, h4 {
   color: var(--red-brand);
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+/* Menu com 6 itens: aperta um pouco o espaçamento e, abaixo de 1100 px, vira o menu ☰ */
+@media (max-width: 1180px) and (min-width: 1101px) {
+  .nav {
+    gap: 18px;
+  }
+  .nav__link {
+    font-size: 0.8rem;
+  }
+  .header__actions .btn-primary--sm {
+    padding: 11px 16px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .header__inner {
+    display: flex;
+    justify-content: space-between;
+  }
+  .nav {
+    display: none;
+  }
+  .nav.is-open {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-self: stretch;
+    gap: 16px;
+    position: absolute;
+    top: 84px;
+    left: 0;
+    right: 0;
+    background-color: var(--white);
+    padding: 24px 28px;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 12px 30px rgba(13, 34, 64, 0.08);
+  }
+  .menu-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav.is-open {
+    top: 68px;
+  }
 }

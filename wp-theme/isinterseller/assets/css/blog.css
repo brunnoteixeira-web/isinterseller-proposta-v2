@@ -182,10 +182,11 @@
   background: var(--navy-deep);
 }
 
-.blog-card__thumb-fallback img {
+.blog-card--media .blog-card__thumb .blog-card__thumb-fallback img {
   width: 140px;
   height: auto;
   object-fit: contain;
+  transform: none;
 }
 
 .blog-card--media .blog-card__body {
