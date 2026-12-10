@@ -1,5 +1,7 @@
 # Checklist de lançamento: de novo.isinterseller.com.br para isinterseller.com.br
 
+> **Lançado em 10/12/2026.** Este arquivo fica como registro e como roteiro para refazer a configuração, se necessário.
+
 Como funciona depois do lançamento, na pasta `public_html` da HostGator:
 
 - `isinterseller.com.br/` abre a **home nova** (`index.html`)
@@ -48,6 +50,12 @@ RewriteRule ^category/blog/?$     /blog/         [R=301,L]
 RewriteCond %{HTTP_HOST} ^isinterseller\.com\.br$ [NC]
 RewriteCond %{QUERY_STRING} !(^|&)(s|p|page_id|preview|feed|cat|tag|author|attachment_id|m|post_type|rest_route)= [NC]
 RewriteRule ^$ /index.html [L]
+
+# Busca, prévias e demais parâmetros do WordPress na raiz vão direto para o WordPress
+# (na HostGator o servidor prefere o index.html na raiz; sem esta regra a busca do blog abria a home)
+RewriteCond %{HTTP_HOST} ^isinterseller\.com\.br$ [NC]
+RewriteCond %{QUERY_STRING} (^|&)(s|p|page_id|preview|feed|cat|tag|author|attachment_id|m|post_type|rest_route)= [NC]
+RewriteRule ^$ /index.php [L]
 </IfModule>
 
 # Arquivos internos do projeto não podem ser abertos pelo navegador
@@ -80,6 +88,7 @@ Até o passo 4, nada muda para o visitante na raiz: ela só abre a home nova dep
 ## 5. WordPress
 
 - [ ] **Aparência › Temas**: ativar **IS Interseller**
+- [ ] **Páginas › Adicionar nova página**: criar a página **Blog** (vazia, endereço `/blog/`), se ainda não existir
 - [ ] **Configurações › Leitura**: "Sua página inicial exibe" = **Uma página estática**; Página inicial = a página atual da home; **Página de posts = Blog**
 - [ ] **Configurações › Links permanentes**: clicar em **Salvar alterações** (só para atualizar as regras, sem mudar nada)
 - [ ] **Páginas antigas** (Corporativo, Individual, Serviços e Produtos, Sobre Nós, Parceiros, Contato): no Yoast, marcar **não indexar**, para saírem do sitemap (os redirecionamentos continuam funcionando)
