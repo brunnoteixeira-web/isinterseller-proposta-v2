@@ -98,6 +98,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         showFeedback(`Obrigado, ${nome || 'gestor(a)'}. Recebemos seu contato e um consultor da IS Interseller retornará em breve.`, false);
         form.reset();
+        // Avisa o Google Tag Manager que um contato foi enviado (para medir conversões)
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'formulario_contato_enviado' });
       } catch (err) {
         showFeedback('Não foi possível enviar agora. Tente novamente ou fale conosco pelo WhatsApp (11) 97494-3297 ou pelo telefone (11) 3297-1111.', true);
       } finally {
